@@ -78,7 +78,7 @@ export default function Terms() {
       <UL>
         <LI><Strong>Free tier</Strong> — every account gets a daily credit allowance for
           AI features.</LI>
-        <LI><Strong>Pro subscriptions</Strong> — billed monthly or annually via Stripe.
+        <LI><Strong>Pro subscriptions</Strong> — billed monthly via Stripe.
           You can cancel any time from the Credits menu inside the app or
           from your Stripe customer portal. Cancellation takes effect at the
           end of the current billing period; we do not pro-rate refunds for

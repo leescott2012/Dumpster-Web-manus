@@ -22,7 +22,6 @@ var PRICE_MAP: Record<string, string> = {
   credits_300: process.env.STRIPE_PRICE_CREDITS_300 || "",
   credits_800: process.env.STRIPE_PRICE_CREDITS_800 || "",
   pro_monthly: process.env.STRIPE_PRICE_PRO_MONTHLY || "",
-  pro_yearly: process.env.STRIPE_PRICE_PRO_YEARLY || "",
 };
 
 function parseBody(req: IncomingMessage): Promise<Record<string, unknown>> {
