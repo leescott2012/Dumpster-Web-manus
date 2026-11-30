@@ -22,17 +22,16 @@ const APPLE_ROOT_CA_G3_BASE64 =
 export const APPLE_ROOT_CERTS = [Buffer.from(APPLE_ROOT_CA_G3_BASE64, "base64")];
 export const BUNDLE_ID = "com.leescott.dumpster.ios";
 
-// Matches CreditManager.CreditPack.all on the native side.
+// Matches CreditManager.CreditPack.all on the native side and web CREDIT_PACKS.
 export const CREDIT_PACKS: Record<string, number> = {
-  "com.dumpster.credits.50": 50,
-  "com.dumpster.credits.200": 200,
-  "com.dumpster.credits.500": 500,
+  "com.dumpster.credits.100": 100,
+  "com.dumpster.credits.300": 300,
+  "com.dumpster.credits.800": 800,
 };
 
-// Matches SubscriptionManager.Plan.all on the native side. Same 200-credit
-// drop stripe-webhook.ts grants on subscription creation/renewal.
+// Matches SubscriptionManager.Plan.all on the native side. Same credit drop
+// stripe-webhook.ts grants on subscription creation/renewal.
 export const SUBSCRIPTION_PRODUCTS = new Set([
-  "com.dumpster.pro.weekly",
   "com.dumpster.pro.monthly",
   "com.dumpster.pro.yearly",
 ]);
