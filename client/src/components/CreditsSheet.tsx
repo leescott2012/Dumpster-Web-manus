@@ -211,8 +211,8 @@ export default function CreditsSheet({ open, onClose, onNeedAuth, photos }: Cred
               <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
                 {SUBSCRIPTION_PLANS.map(function(plan) {
                   return optionCard(plan.id, plan.id === planId, function() { setPlanId(plan.id); },
-                    plan.interval === "year" ? "Yearly" : "Monthly", plan.priceLabel.replace(/\/(mo|yr)$/, ""), plan.badge,
-                    plan.interval === "year" ? "Billed once a year" : "Billed each month");
+                    "Monthly", plan.priceLabel.replace(/\/mo$/, ""), plan.badge,
+                    "Billed each month");
                 })}
               </div>
               <button onClick={function() { handleSubscribe(selectedPlan.id); }} disabled={busy} style={{

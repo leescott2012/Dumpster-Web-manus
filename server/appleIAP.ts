@@ -33,7 +33,6 @@ export const CREDIT_PACKS: Record<string, number> = {
 // stripe-webhook.ts grants on subscription creation/renewal.
 export const SUBSCRIPTION_PRODUCTS = new Set([
   "com.dumpster.pro.monthly",
-  "com.dumpster.pro.yearly",
 ]);
 export const SUBSCRIPTION_CREDIT_DROP = PRO_MONTHLY_CREDITS;
 

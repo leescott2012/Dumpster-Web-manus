@@ -56,9 +56,8 @@ export var CREDIT_PACKS = [
 ];
 
 /** Subscription plans */
-export var SUBSCRIPTION_PLANS = [
+export var SUBSCRIPTION_PLANS: { id: string; price: number; label: string; priceLabel: string; interval: "month"; badge?: string }[] = [
   { id: "pro_monthly",  price: 599,  label: "Pro Monthly",  priceLabel: "$5.99/mo",  interval: "month" as const },
-  { id: "pro_yearly",   price: 3499, label: "Pro Yearly",   priceLabel: "$34.99/yr", interval: "year" as const, badge: "Save 51%" },
 ];
 
 /** Daily free credits by tier */

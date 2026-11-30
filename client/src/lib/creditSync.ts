@@ -7,6 +7,8 @@
  * post-deduct balance. It's only trusted on 2xx: on failures the refund runs
  * after the response is sent, so listeners get `null` and re-read the profile.
  */
+import { hasAIConsent } from "./aiConsent";
+
 type CreditListener = (remaining: number | null) => void;
 
 var listeners = new Set<CreditListener>();
@@ -23,6 +25,11 @@ function notify(remaining: number | null) {
 }
 
 export async function aiFetch(input: string, init?: RequestInit): Promise<Response> {
+  if (!hasAIConsent()) {
+    // Same shape as a server refusal, so every caller's error path already handles it.
+    return new Response(JSON.stringify({ error: "AI is off until you allow it. Try again in a moment and choose OK.", code: "ai_consent_declined" }),
+      { status: 403, headers: { "Content-Type": "application/json" } });
+  }
   var res: Response;
   try {
     res = await fetch(input, init);
