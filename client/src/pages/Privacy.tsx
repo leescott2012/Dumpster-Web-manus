@@ -19,12 +19,12 @@ export default function Privacy() {
   return (
     <LegalLayout title="Privacy Policy" lastUpdated="October 28, 2026">
       <P>
-        Dumpster is a tool for sequencing Instagram photo carousels. We want it
+        Dumpstr is a tool for sequencing Instagram photo carousels. We want it
         to be useful without becoming another data-vacuum. This page describes
         exactly what we collect, why, where it lives, and how to delete it.
       </P>
       <P>
-        Dumpster is operated by <Strong>Chamillion Collective</Strong> ("Dumpster,"
+        Dumpstr is operated by <Strong>Chamillion Collective</Strong> ("Dumpstr,"
         "we," "us").
       </P>
 
@@ -207,7 +207,7 @@ export default function Privacy() {
 
       <H2>Children</H2>
       <P>
-        Dumpster is not directed at children under 13. We do not knowingly
+        Dumpstr is not directed at children under 13. We do not knowingly
         collect data from anyone under 13. If you believe a child has signed
         up, email us and we will delete the account.
       </P>

@@ -139,7 +139,7 @@ export default function GuidedTour({ active, onEnd }: GuidedTourProps) {
       <div style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(0,0,0,0.88)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
         {skip}
         <div style={{ width: "100%", maxWidth: 340 }}>
-          <div style={{ fontSize: 24, fontWeight: 900, color: "#fff", letterSpacing: "-0.02em", marginBottom: 8 }}>Welcome to Dumpster</div>
+          <div style={{ fontSize: 24, fontWeight: 900, color: "#fff", letterSpacing: "-0.02em", marginBottom: 8 }}>Welcome to Dumpstr</div>
           <div style={{ fontSize: 14, color: "#aaa", lineHeight: 1.6, marginBottom: 20 }}>
             A 1-minute tour. Tap the glowing spots to learn by doing.
           </div>

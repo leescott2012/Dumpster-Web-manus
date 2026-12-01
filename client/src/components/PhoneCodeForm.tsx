@@ -111,7 +111,7 @@ export default function PhoneCodeForm({ mode, onDone, lockedHint }: Props) {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <div style={{ fontSize: 13, color: "#c8c8c8", lineHeight: 1.5, padding: "12px 14px", background: "#141414", border: "1px solid #2a2a2a", borderRadius: 12 }}>
-          That number is already linked to another Dumpster account. If it's yours, send this to us and we'll match it to this account.
+          That number is already linked to another Dumpstr account. If it's yours, send this to us and we'll match it to this account.
         </div>
         <button
           disabled={reported}

@@ -20,7 +20,7 @@ const MSG: Record<Status, string> = {
   quota: "Key works but is out of quota",
   unreachable: "Couldn't reach provider — try again",
   checking: "Checking…",
-  signin: "Sign in to Dumpster first, then test your key",
+  signin: "Sign in to Dumpstr first, then test your key",
   toofast: "Too many tests — wait a few minutes and try again",
   badkey: "That doesn't look like a full key — paste the whole thing",
 };

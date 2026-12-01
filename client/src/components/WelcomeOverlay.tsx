@@ -1,6 +1,6 @@
 /**
  * WelcomeOverlay — first-time guest onboarding.
- * Full-screen welcome screen that explains what Dumpster does,
+ * Full-screen welcome screen that explains what Dumpstr does,
  * shows key features, and lets the user start with demo photos
  * or upload their own.
  * Shows once per device (localStorage flag).
@@ -163,7 +163,7 @@ export default function WelcomeOverlay({ onUploadClick, onTourClick }: WelcomeOv
           <p style={{
             fontSize: 14, color: "#777", lineHeight: 1.7, marginBottom: 28,
           }}>
-            Dumpster helps you sequence photos, generate captions, and craft carousels that tell a story. Explore with demo photos below.
+            Dumpstr helps you sequence photos, generate captions, and craft carousels that tell a story. Explore with demo photos below.
           </p>
 
           {/* Features */}

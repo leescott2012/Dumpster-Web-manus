@@ -75,7 +75,7 @@ function saveAccent(hex: string) {
 /** Self-service account deletion (also required on iOS by Apple 5.1.1(v)). */
 async function deleteAccount(signOut: () => unknown, onClose: () => void) {
   if (!window.confirm(
-    "Permanently delete your Dumpster account?\n\n" +
+    "Permanently delete your Dumpstr account?\n\n" +
     "Your cloud photos, dumps, credits, AI memory and profile are erased and can't be recovered. " +
     "A web (Stripe) subscription is cancelled. If you subscribed in the iPhone app, cancel it in iPhone Settings → Subscriptions."
   )) return;
@@ -193,7 +193,7 @@ export default function MainMenu({ open, onClose, onIGScrub, onTour, onSignIn, o
     },
     {
       id: "about", title: "ABOUT / HELP", tabColor: "var(--accent)",
-      subtitle: "Dumpster · Version 1.0",
+      subtitle: "Dumpstr · Version 1.0",
       icon: <Info size={18} strokeWidth={1.5} />,
     },
   ];
@@ -429,7 +429,7 @@ export default function MainMenu({ open, onClose, onIGScrub, onTour, onSignIn, o
             display: "flex", alignItems: "center", gap: 6,
           }}>
             <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.25em", color: "rgba(var(--accent-rgb),0.25)", textTransform: "uppercase" as const }}>
-              DUMPSTER
+              DUMPSTR
             </span>
             <span style={{ fontSize: 9, color: "rgba(255,255,255,0.12)", letterSpacing: "0.1em" }}>v1.0</span>
           </div>
@@ -1177,7 +1177,7 @@ function AboutPanel({ onTour }: { onTour?: () => void }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {[
-        { label: "App", value: "Dumpster" },
+        { label: "App", value: "Dumpstr" },
         { label: "Version", value: "1.0.0" },
         { label: "Platform", value: "Web" },
         { label: "AI Model", value: "Claude Haiku Vision" },

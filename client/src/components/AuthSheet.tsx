@@ -63,7 +63,7 @@ export default function AuthSheet({ open, onClose, photos }: AuthSheetProps) {
           {/* Brand */}
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, marginBottom: 30 }}>
             <img src="/icon-192.png" alt="" width={56} height={56} style={{ borderRadius: 14, boxShadow: "0 0 0 1.5px var(--accent)" }} />
-            <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: "-0.045em", lineHeight: 1 }}>dumpster</div>
+            <div style={{ fontSize: 40, fontWeight: 800, letterSpacing: "-0.045em", lineHeight: 1 }}>dumpstr</div>
             <div style={{ fontSize: 13, color: "rgba(255,255,255,0.75)" }}>
               Save your dumps and get 15 free AI credits
             </div>

@@ -30,7 +30,7 @@ function pickComments(p) {
   return out.slice(0, 10);
 }
 
-/** One normalized, scored post. Comments weigh 3x, views 0.05x (same formula as the Dumpster server).
+/** One normalized, scored post. Comments weigh 3x, views 0.05x (same formula as the Dumpstr server).
  *  Instagram hides like counts on some posts and the scraper then returns -1: treat that as unknown (0) and flag it. */
 export function normalizePost(p) {
   const caption = String(p.caption ?? '');

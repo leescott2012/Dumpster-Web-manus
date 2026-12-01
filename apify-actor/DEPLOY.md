@@ -1,4 +1,4 @@
-# Dumpster Instagram Scan (Apify actor)
+# Dumpstr Instagram Scan (Apify actor)
 
 Our own actor on Apify (account `geniussscott`, actor id `Zj1CthOiflFEQ6hnM`). One run = scrape a profile with
 `apify/instagram-scraper`, normalize + rank posts, compute formats and best posting times, retry on timeout.

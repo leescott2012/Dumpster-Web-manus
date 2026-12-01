@@ -76,7 +76,7 @@ export default function CreditsSheet({ open, onClose, onNeedAuth, photos }: Cred
     var link = referralLink(code);
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Dumpster", text: "Join me on Dumpster", url: link });
+        await navigator.share({ title: "Dumpstr", text: "Join me on Dumpstr", url: link });
         return;
       }
       await navigator.clipboard.writeText(link);
@@ -162,7 +162,7 @@ export default function CreditsSheet({ open, onClose, onNeedAuth, photos }: Cred
           {/* Title */}
           <div style={{ textAlign: "center", marginTop: 18 }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 34, fontWeight: 800, letterSpacing: "-0.045em" }}>
-              dumpster
+              dumpstr
               <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: 0, color: "var(--accent)", border: "1.5px solid var(--accent)", padding: "1px 7px", borderRadius: 3 }}>
                 {tab === "pro" ? "pro" : "credits"}
               </span>

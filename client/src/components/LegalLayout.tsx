@@ -46,7 +46,7 @@ export default function LegalLayout({ title, lastUpdated, children }: LegalLayou
             fontSize: 12, fontWeight: 800, letterSpacing: "0.18em",
             color: "var(--accent)", textTransform: "uppercase",
           }}>
-            DUMPSTER
+            DUMPSTR
           </span>
         </div>
       </header>

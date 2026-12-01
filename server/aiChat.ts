@@ -130,7 +130,7 @@ export async function handleAIChat(
     ? "\nCurrent vibe tag: \"" + body.vibe + "\""
     : "";
 
-  var systemPrompt = "You are the AI assistant inside Dumpster, an Instagram carousel sequencing app. " +
+  var systemPrompt = "You are the AI assistant inside Dumpstr, an Instagram carousel sequencing app. " +
     "The user is chatting with you about a specific dump (carousel). You can:\n" +
     "1. REORDER photos in the dump\n" +
     "2. SWAP IN photos from the pool into the dump\n" +

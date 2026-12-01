@@ -147,7 +147,7 @@ export default function LandingPageV2() {
       {/* minimal nav */}
       <nav className="v2-nav">
         <div className="v2-nav__logo">
-          <span className="v2-nav__mark">D</span> DUMPSTER
+          <span className="v2-nav__mark">D</span> DUMPSTR
         </div>
         <button className="v2-btn v2-btn--ghost" onClick={() => navigate('/app')}>Open App</button>
       </nav>
@@ -203,9 +203,9 @@ export default function LandingPageV2() {
         <p className="v2-sub">Camera roll to carousel. For you, not by you.</p>
         <PhoneLoop />
         <button className="v2-btn v2-btn--gold v2-btn--lg" onClick={() => navigate('/app')}>
-          Open Dumpster Free
+          Open Dumpstr Free
         </button>
-        <p className="v2-foot">© 2026 Dumpster · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+        <p className="v2-foot">© 2026 Dumpstr · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
       </section>
     </div>
   );

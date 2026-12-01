@@ -296,7 +296,7 @@ export default function OnboardingFlow(props: OnboardingFlowProps) {
             <>
               <div style={titleStyle}>Add your photos</div>
               <div style={subStyle}>
-                Dumpster needs a library to work with. Pick at least {MIN_PHOTOS} photos — the more you add,
+                Dumpstr needs a library to work with. Pick at least {MIN_PHOTOS} photos — the more you add,
                 the better it gets at grouping and captioning them.
               </div>
 
@@ -353,7 +353,7 @@ export default function OnboardingFlow(props: OnboardingFlowProps) {
             <>
               <div style={titleStyle}>Your style</div>
               <div style={subStyle}>
-                This teaches Dumpster how to caption and group your photos the way you'd want.
+                This teaches Dumpstr how to caption and group your photos the way you'd want.
                 Pull it from an Instagram account, or just describe it yourself.
               </div>
 
@@ -427,7 +427,7 @@ export default function OnboardingFlow(props: OnboardingFlowProps) {
             <>
               <div style={titleStyle}>Make your first dump</div>
               <div style={subStyle}>
-                A dump is a set of photos you post together. Let Dumpster group your {props.poolCount} photos
+                A dump is a set of photos you post together. Let Dumpstr group your {props.poolCount} photos
                 for you, or start an empty one and pick them yourself.
               </div>
 
