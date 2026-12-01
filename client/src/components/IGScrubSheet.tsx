@@ -27,6 +27,8 @@ export default function IGScrubSheet({ open, onClose, onAddToPool }: IGScrubShee
   useTrackWhenOpen(open, "feature_igscrub");
   var [urlText, setUrlText] = useState("");
   var [loading, setLoading] = useState(false);
+  // Beta: scanning is limited to your own account/posts (self-attested). Other people's profiles are an Instagram-terms risk.
+  var [isOwn, setIsOwn] = useState(false);
   var [results, setResults] = useState<ScrubResult[]>([]);
   var [failedUrls, setFailedUrls] = useState<string[]>([]);
   var [selected, setSelected] = useState<Set<number>>(new Set());
@@ -210,7 +212,7 @@ export default function IGScrubSheet({ open, onClose, onAddToPool }: IGScrubShee
                 </div>
                 <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", lineHeight: 1.7 }}>
                   <div>• Paste <b style={{ color: "#aaa" }}>Instagram post URLs</b> (instagram.com/p/… or /reel/…) — Apify scrapes them server-side</div>
-                  <div>• Or just type <b style={{ color: "#aaa" }}>@name</b> to pull that account's latest public posts</div>
+                  <div>• Or just type <b style={{ color: "#aaa" }}>@name</b> of <b style={{ color: "#aaa" }}>your own account</b> to pull your latest public posts</div>
                   <div>• Carousel posts return all slides automatically</div>
                   <div>• <b style={{ color: "#aaa" }}>Direct image URLs</b> are passed through instantly without Apify</div>
                   <div>• Paste multiple URLs — one per line or comma-separated</div>
@@ -234,6 +236,11 @@ export default function IGScrubSheet({ open, onClose, onAddToPool }: IGScrubShee
                 autoFocus
               />
 
+              <label style={{ marginTop: 12, display: "flex", alignItems: "flex-start", gap: 8, fontSize: 12, color: "#aaa", lineHeight: 1.5, cursor: "pointer" }}>
+                <input type="checkbox" checked={isOwn} onChange={function(e) { setIsOwn(e.target.checked); }} style={{ marginTop: 3 }} />
+                <span>These are my own Instagram account and posts. I won't scan other people's accounts.</span>
+              </label>
+
               {error && (
                 <div style={{
                   marginTop: 12, display: "flex", alignItems: "flex-start", gap: 8,
@@ -247,7 +254,7 @@ export default function IGScrubSheet({ open, onClose, onAddToPool }: IGScrubShee
 
               <button
                 onClick={handleScrub}
-                disabled={loading || urlText.trim().length === 0}
+                disabled={loading || !isOwn || urlText.trim().length === 0}
                 style={{
                   marginTop: 16, width: "100%",
                   background: loading || !urlText.trim() ? "#1a1a1a" : "rgba(var(--accent-rgb),0.12)",
