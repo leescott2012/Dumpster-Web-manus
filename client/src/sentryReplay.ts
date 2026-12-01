@@ -9,5 +9,5 @@
 import { addIntegration, replayIntegration } from "@sentry/react";
 
 export function addReplay(): void {
-  addIntegration(replayIntegration({ maskAllText: false, blockAllMedia: false }));
+  addIntegration(replayIntegration({ maskAllText: true, blockAllMedia: true }));
 }

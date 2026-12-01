@@ -159,6 +159,14 @@ export default function PhoneCodeForm({ mode, onDone, lockedHint }: Props) {
         {busy && <Loader size={18} style={{ animation: "spin 0.8s linear infinite" }} />}
         {step === "code" ? "Verify code" : "Text me a code"}
       </button>
+      {step === "number" && (
+        <div style={{ fontSize: 11, color: "#8a8a8a", lineHeight: 1.5, textAlign: "center" }}>
+          By tapping Text me a code you agree to receive a one-time security code by text from Chamillion Collective.
+          Standard message and data rates may apply. Reply STOP to opt out, HELP for help.{" "}
+          <a href="/terms" target="_blank" rel="noopener" style={{ color: "#c8c8c8" }}>Terms</a> and{" "}
+          <a href="/privacy" target="_blank" rel="noopener" style={{ color: "#c8c8c8" }}>Privacy Policy</a>.
+        </div>
+      )}
       {step === "code" && (
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           <button onClick={send} disabled={busy || cooldown > 0 || locked} style={{ ...link, opacity: cooldown > 0 || locked ? 0.5 : 1 }}>
