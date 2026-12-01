@@ -17,6 +17,7 @@ import { Sparkles, X, RefreshCcw, Plus, Loader2, Minus } from "lucide-react";
 import type { Photo } from "@/lib/photoData";
 import { buildTasteBlock, loadDumpStyles, loadActiveDumpStyleId, saveActiveDumpStyleId, type DumpStyle } from "@/lib/captionPool";
 import { compressDataUrlForVision } from "@/lib/imageDownscale";
+import { aiMeta } from "@/lib/exif";
 import { friendlyError } from "@/lib/friendlyError";
 import { offlineAutoGen } from "@/lib/offlineAutoGen";
 import AutoGenAdvanced, { EMPTY_FILTERS, applyAutoGenFilters, type AutoGenFilters } from "./AutoGenAdvanced";
@@ -199,7 +200,7 @@ export default function AISuggestSheet({
           url: await compressDataUrlForVision(p.url),
           alt: p.alt,
           category: p.category,
-          meta: p.meta,
+          meta: aiMeta(p.meta),
         }))
       );
       const res = await aiFetch("/api/ai-suggest", {

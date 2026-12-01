@@ -178,3 +178,10 @@ export function metaToPromptLine(m?: PhotoMeta): string {
   }
   return parts.join(" · ");
 }
+
+/** Photo meta as sent to the AI routes. The server prints takenAt in UTC, so send the
+ *  camera's clock time encoded as UTC — otherwise an 8 PM photo reads as 1 AM. */
+export function aiMeta(m: PhotoMeta | undefined): PhotoMeta | undefined {
+  if (!m || !m.takenAt) return m;
+  return Object.assign({}, m, { takenAt: m.takenAt - new Date(m.takenAt).getTimezoneOffset() * 60000 });
+}

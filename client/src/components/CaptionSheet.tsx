@@ -10,6 +10,7 @@ import { Type, X, Copy, RefreshCcw, Loader2, Check, Sparkles } from "lucide-reac
 import type { Dump } from "@/lib/photoData";
 import { buildTasteBlock } from "@/lib/captionPool";
 import { compressDataUrlForVision } from "@/lib/imageDownscale";
+import { aiMeta } from "@/lib/exif";
 import { friendlyError } from "@/lib/friendlyError";
 import { notVideo } from "@/lib/videoStore";
 import { CREDIT_COSTS } from "@/lib/credits";
@@ -95,7 +96,7 @@ export default function CaptionSheet({
           url: await compressDataUrlForVision(p.url),
           alt: p.alt,
           category: p.category,
-          meta: p.meta,
+          meta: aiMeta(p.meta),
         }))
       );
       const res = await aiFetch("/api/ai-caption", {
