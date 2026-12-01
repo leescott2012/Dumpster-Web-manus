@@ -1,8 +1,8 @@
-# Dumpster Instagram Scan
+# Dumpstr Instagram Scan
 
-Reads the **public** posts of an Instagram profile and turns them into what Dumpster needs to learn a creator's style, in one run.
+Reads the **public** posts of an Instagram profile and turns them into what Dumpstr needs to learn a creator's style, in one run.
 
-Built for [Dumpster](https://dumpster-web-manus.vercel.app), a photo-dump carousel builder. Private and personal use: it does not log in and never touches private accounts.
+Built for [Dumpstr](https://dumpster-web-manus.vercel.app), a photo-dump carousel builder. Private and personal use: it does not log in and never touches private accounts.
 
 ## What you get (per profile)
 - **Ranked posts**: each post's caption, first line (hook), hashtags, mentions, likes, comments, views, format, location and posting time, with an engagement score (comments count 3x, views 0.05x). Posts where Instagram hides the like count are flagged `likesHidden` (likes treated as unknown, not zero or negative). Pinned posts are flagged `isPinned`.

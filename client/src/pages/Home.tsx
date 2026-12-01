@@ -1,8 +1,8 @@
 /*
- * Home — Dumpster main page
+ * Home — Dumpstr main page
  * Tap = yellow highlight + dots, Dots = menu (Favorite/Remove)
  * "+" card = pool selection mode, Double tap = lightbox, Hold+move = drag
- * No rules, no onboarding hints. App name: Dumpster.
+ * No rules, no onboarding hints. App name: Dumpstr.
  */
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -862,7 +862,7 @@ function HomeContent() {
         padding: "env(safe-area-inset-top, 0px) 20px 0",
       }}>
         <span style={{ fontSize: 11, fontWeight: 900, letterSpacing: "0.3em", color: "var(--accent)", textTransform: "uppercase" as const }}>
-          DUMPSTER
+          DUMPSTR
         </span>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <CreditsBadge
@@ -920,7 +920,7 @@ function HomeContent() {
         pointerEvents: (selectionMode || deleteMode) ? "none" : "auto",
       }}>
         <div style={{ fontSize: "11px", letterSpacing: "0.25em", textTransform: "uppercase" as const, color: "var(--accent)", marginBottom: "16px", fontWeight: 500 }}>
-          Dumpster
+          Dumpstr
         </div>
         <h1 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, color: "#fff", marginBottom: "16px" }}>
           Build Your <span style={{ color: "var(--accent)" }}>Dumps</span>
@@ -1165,7 +1165,7 @@ function HomeContent() {
         display: "flex", flexDirection: "column", gap: 10, alignItems: "center",
       }}>
         <div style={{ color: "#888", letterSpacing: "0.02em" }}>
-          Dumpster &middot; Carousel Dump Builder
+          Dumpstr &middot; Carousel Dump Builder
         </div>
         <nav style={{ display: "flex", gap: 16, color: "#8a8a8a" }}>
           <a href="/privacy" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: 2 }}>
@@ -1179,7 +1179,7 @@ function HomeContent() {
           </a>
         </nav>
         <div style={{ color: "#8a8a8a", fontSize: "11px" }}>
-          &copy; {new Date().getFullYear()} Dumpster. All rights reserved.
+          &copy; {new Date().getFullYear()} Dumpstr. All rights reserved.
         </div>
       </footer>
 

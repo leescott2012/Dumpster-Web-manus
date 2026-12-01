@@ -17,16 +17,16 @@ export default function Terms() {
   return (
     <LegalLayout title="Terms of Service" lastUpdated="August 26, 2026">
       <P>
-        By using Dumpster you agree to these terms. They're written in plain
+        By using Dumpstr you agree to these terms. They're written in plain
         English. If something's unclear, email
         <A href="mailto:support@chamillioncollective.com"> support@chamillioncollective.com</A>.
       </P>
       <P>
-        Dumpster is operated by <Strong>Chamillion Collective</Strong> ("Dumpster,"
+        Dumpstr is operated by <Strong>Chamillion Collective</Strong> ("Dumpstr,"
         "we," "us").
       </P>
 
-      <H2>1. Who can use Dumpster</H2>
+      <H2>1. Who can use Dumpstr</H2>
       <P>
         You need to be at least 13 years old. If you're under 18, your parent
         or guardian agrees to these terms on your behalf. You're responsible
@@ -54,7 +54,7 @@ export default function Terms() {
       </P>
 
       <H2>3. Acceptable use</H2>
-      <P>Don't use Dumpster to:</P>
+      <P>Don't use Dumpstr to:</P>
       <UL>
         <LI>Upload content that infringes someone else's copyright, trademark,
           or right of publicity.</LI>
@@ -66,7 +66,7 @@ export default function Terms() {
           service (including circumventing rate limits or credit limits).</LI>
         <LI>Use the AI features to generate captions or content that's
           illegal, defamatory, or harassing.</LI>
-        <LI>Resell access to your Dumpster account or pool of credits.</LI>
+        <LI>Resell access to your Dumpstr account or pool of credits.</LI>
       </UL>
       <P>
         We reserve the right to suspend or terminate accounts that violate
@@ -84,12 +84,12 @@ export default function Terms() {
           end of the current billing period; we do not pro-rate refunds for
           partial periods.</LI>
         <LI><Strong>Lifetime purchase</Strong> — one-time payment, no refunds after the
-          first 7 days. Lifetime = the lifetime of the Dumpster service. If
-          we shut Dumpster down, lifetime users are not entitled to a refund
+          first 7 days. Lifetime = the lifetime of the Dumpstr service. If
+          we shut Dumpstr down, lifetime users are not entitled to a refund
           beyond the 7-day window.</LI>
         <LI><Strong>Credit packs</Strong> — one-time purchases. Credits don't expire while
           your account is active. Not refundable once consumed.</LI>
-        <LI><Strong>Bug-related credit loss</Strong> — if a Dumpster bug consumes credits
+        <LI><Strong>Bug-related credit loss</Strong> — if a Dumpstr bug consumes credits
           you didn't intend to spend (e.g., a failed AI request that still
           deducted), email us and we'll refund the credits.</LI>
       </UL>
@@ -101,7 +101,7 @@ export default function Terms() {
 
       <H2>5. AI output disclaimers</H2>
       <P>
-        Dumpster uses Anthropic Claude for photo clustering, caption
+        Dumpstr uses Anthropic Claude for photo clustering, caption
         generation, and the Valet chat assistant. AI output is
         <Strong> probabilistic</Strong>, not deterministic — the same input may produce
         different output on different runs.
@@ -118,7 +118,7 @@ export default function Terms() {
 
       <H2>6. Service availability</H2>
       <P>
-        Dumpster is provided "as is" and "as available." We make a good-faith
+        Dumpstr is provided "as is" and "as available." We make a good-faith
         effort to keep it running, but we don't guarantee uptime. We may
         introduce daily spending caps on AI features that, if hit, temporarily
         disable those features to protect the service.
@@ -131,7 +131,7 @@ export default function Terms() {
 
       <H2>7. Limitation of liability</H2>
       <P>
-        To the maximum extent permitted by law, Dumpster's total liability to
+        To the maximum extent permitted by law, Dumpstr's total liability to
         you for any claim arising out of or relating to the service is limited
         to the amount you paid us in the 12 months before the claim arose, or
         $50, whichever is greater.
@@ -172,7 +172,7 @@ export default function Terms() {
       <H2>11. Changes to these terms</H2>
       <P>
         If we make a material change, we'll update the "last updated" date
-        above and notify you by email. Continued use of Dumpster after a
+        above and notify you by email. Continued use of Dumpstr after a
         change means you accept the new terms. If you don't agree, stop
         using the service and email us to delete your account.
       </P>

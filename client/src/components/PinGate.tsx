@@ -1,5 +1,5 @@
 /**
- * PinGate — 4-digit PIN to unlock Dumpster on this device (see lib/pinLock.ts).
+ * PinGate — 4-digit PIN to unlock Dumpstr on this device (see lib/pinLock.ts).
  * Shows the lock screen when a PIN exists, and a skippable "set a PIN" prompt once after sign-in.
  */
 import { useEffect, useState } from "react";
@@ -101,7 +101,7 @@ export default function PinGate() {
     return (
       <Pad
         title={setup === "choose" ? "Set a 4-digit PIN" : "Confirm your PIN"}
-        subtitle={setup === "choose" ? "Unlock Dumpster quickly on this device. You'll still use a code to sign in on a new device." : undefined}
+        subtitle={setup === "choose" ? "Unlock Dumpstr quickly on this device. You'll still use a code to sign in on a new device." : undefined}
         error={error}
         onDigits={async function(pin) {
           if (setup === "choose") { setFirst(pin); setError(null); setSetup("confirm"); return; }

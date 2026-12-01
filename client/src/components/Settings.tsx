@@ -302,7 +302,7 @@ export default function Settings({ open, onClose }: SettingsProps) {
           marginTop: "auto",
         }}>
           <span style={{ fontSize: 10, color: "#444", letterSpacing: "0.1em" }}>
-            Dumpster v1.0 • Lee Scott
+            Dumpstr v1.0 • Lee Scott
           </span>
         </div>
       </div>

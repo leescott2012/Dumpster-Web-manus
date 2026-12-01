@@ -22,12 +22,12 @@ export async function scrubInstagramProfile(handle: string): Promise<string> {
         body: JSON.stringify({ profileURL: handle.trim() }),
       });
     } catch {
-      throw new Error("Can't reach Dumpster right now. Check your connection and try again.");
+      throw new Error("Can't reach Dumpstr right now. Check your connection and try again.");
     }
     if (res.ok || ![500, 502, 503].includes(res.status)) break;
     await new Promise(function(r) { setTimeout(r, 2000); });
   }
-  if (!res) throw new Error("Can't reach Dumpster right now. Check your connection and try again.");
+  if (!res) throw new Error("Can't reach Dumpstr right now. Check your connection and try again.");
   var data: { error?: string; code?: string; description?: string; engagementPlaybook?: string } = {};
   try { data = await res.json(); } catch { /* non-JSON body (gateway timeout page) */ }
   if (!res.ok) {

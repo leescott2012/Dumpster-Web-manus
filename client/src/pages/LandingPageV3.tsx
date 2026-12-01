@@ -16,8 +16,8 @@ const src = (id: number, w = 300, h = 380) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&fit=crop`;
 
 const FAQS = [
-  { q: 'What exactly is a "dump"?', a: 'An Instagram carousel — a multi-photo post. Dumpster helps you pick, order, and caption the photos so the carousel actually performs instead of just existing.' },
-  { q: 'How does the AI know my style?', a: 'You connect your Instagram and Dumpster scrubs your top posts. The AI learns what your audience responds to — tone, pacing, sequencing — and applies it to every new dump.' },
+  { q: 'What exactly is a "dump"?', a: 'An Instagram carousel — a multi-photo post. Dumpstr helps you pick, order, and caption the photos so the carousel actually performs instead of just existing.' },
+  { q: 'How does the AI know my style?', a: 'You connect your Instagram and Dumpstr scrubs your top posts. The AI learns what your audience responds to — tone, pacing, sequencing — and applies it to every new dump.' },
   { q: 'Is there really a free plan?', a: 'Yes. 5 dumps, a 50-photo pool, manual sequencing, and basic captions. No credit card. Pro is $5.99/mo when you want unlimited everything and the AI engine.' },
   { q: 'Web or iPhone?', a: 'Both. Your pool syncs across the web app and the native iOS app (coming soon), so you can build at your desk and ship from your phone.' },
 ];
@@ -113,7 +113,7 @@ export default function LandingPageV3() {
     <div className="v3-root" ref={rootRef}>
       {/* sticky product nav — appears after the hero */}
       <nav className={`v3-nav ${navOn ? 'v3-nav--on' : ''}`}>
-        <span className="v3-nav__name">Dumpster</span>
+        <span className="v3-nav__name">Dumpstr</span>
         <div className="v3-nav__actions">
           <button className="v3-pill v3-pill--ghost" onClick={() => navigate('/app')}>Open App</button>
           <button className="v3-pill v3-pill--gold" onClick={() => document.getElementById('v3plans')?.scrollIntoView({ behavior: 'smooth' })}>Get Pro</button>
@@ -127,7 +127,7 @@ export default function LandingPageV3() {
 
       {/* ── Hero ── */}
       <section className="v3-hero">
-        <p className="v3-hero__kicker">Dumpster</p>
+        <p className="v3-hero__kicker">Dumpstr</p>
         <h1 className="v3-hero__mark">DUMP<span>.</span></h1>
         <div className="v3-hero__stage">
           <div className="v3-hero__pile">
@@ -141,7 +141,7 @@ export default function LandingPageV3() {
               <div className="v3-loop-swipe__strip">
                 {PHOTOS.slice(4, 10).map((p) => <img key={p} src={src(p, 380, 780)} alt="" loading="eager" draggable={false} />)}
               </div>
-              <span className="v3-loop__tag">Dumpster, in motion</span>
+              <span className="v3-loop__tag">Dumpstr, in motion</span>
             </div>
           </div>
         </div>
@@ -301,7 +301,7 @@ export default function LandingPageV3() {
           <div className="v3-phone v3-phone--shot">
             <div className="v3-phone__screen">
               {/* slot: swap for AI-menu capture when Lee taps to it */}
-              <img className="v3-screenfill" src="/landing/app-builder.png" alt="Dumpster app — dump builder" loading="lazy" draggable={false} />
+              <img className="v3-screenfill" src="/landing/app-builder.png" alt="Dumpstr app — dump builder" loading="lazy" draggable={false} />
             </div>
           </div>
           <img className="v3-duo__photo" src={src(PHOTOS[10], 640, 800)} alt="" loading="lazy" draggable={false} />
@@ -319,7 +319,7 @@ export default function LandingPageV3() {
         <h2 className="v3-h2 v3-rise">Effort.<br />All-time low.</h2>
         <div className="v3-hand v3-hand--dark v3-big__phone">
           <img className="v3-hand__photo" src="/landing/hand-dark.jpg" alt="" loading="lazy" draggable={false} />
-          <img className="v3-hand__screen" src="/landing/app-builder.png" alt="Dumpster app in hand" loading="lazy" draggable={false} />
+          <img className="v3-hand__screen" src="/landing/app-builder.png" alt="Dumpstr app in hand" loading="lazy" draggable={false} />
         </div>
         <div className="v3-stats v3-rise">
           <div className="v3-stat"><em>Camera roll to posted</em><b>~2 min</b><em>on a good dump</em></div>
@@ -334,7 +334,7 @@ export default function LandingPageV3() {
           <div>
             <div className="v3-phone v3-phone--family">
               <div className="v3-phone__screen">
-                <img className="v3-screenfill" src="/landing/app-builder.png" alt="Dumpster builder screen" loading="lazy" draggable={false} />
+                <img className="v3-screenfill" src="/landing/app-builder.png" alt="Dumpstr builder screen" loading="lazy" draggable={false} />
               </div>
             </div>
             <p className="v3-fam-label">POOL</p>
@@ -369,7 +369,7 @@ export default function LandingPageV3() {
 
       {/* ── Plans (light section, Apple buy-rail style) ── */}
       <section className="v3-sec v3-sec--light" id="v3plans">
-        <h2 className="v3-h2 v3-rise">Why Dumpster is the best<br />place to build your dumps.</h2>
+        <h2 className="v3-h2 v3-rise">Why Dumpstr is the best<br />place to build your dumps.</h2>
         <div className="v3-plans v3-rise">
           <div className="v3-plan">
             <h3>START FREE</h3>
@@ -431,9 +431,9 @@ export default function LandingPageV3() {
 
       {/* ── Footer ── */}
       <footer className="v3-footer">
-        <button className="v3-pill v3-pill--gold v3-pill--lg" onClick={() => navigate('/app')}>Open Dumpster Free</button>
+        <button className="v3-pill v3-pill--gold v3-pill--lg" onClick={() => navigate('/app')}>Open Dumpstr Free</button>
         <p className="v3-legal">1. AI features are in beta and may occasionally have better taste than you. 2. "Unlimited" means unlimited; we checked with legal. 3. Your photos stay yours — always.</p>
-        <p>© 2026 Dumpster · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
+        <p>© 2026 Dumpstr · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
       </footer>
     </div>
   );

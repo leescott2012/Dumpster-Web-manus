@@ -4,7 +4,7 @@
  */
 export var AI_CONSENT_KEY = "dumpster_ai_consent";
 export var AI_CONSENT_MESSAGE =
-  "Use AI features?\n\nTo use AI, Dumpster sends the photos and text involved to outside AI companies: " +
+  "Use AI features?\n\nTo use AI, Dumpstr sends the photos and text involved to outside AI companies: " +
   "Anthropic (Claude), with Google, OpenAI or OpenRouter as backups, or the provider whose key you add. " +
   "Instagram scans also use Apify. Videos are never sent.\n\nOK to allow, Cancel for not now.";
 

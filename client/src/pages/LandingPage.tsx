@@ -311,7 +311,7 @@ export default function LandingPage() {
         <div className="lp-nav__inner">
           <div className="lp-nav__logo">
             <div className="lp-nav__logo-mark">D</div>
-            <span className="lp-nav__logo-text">DUMPSTER</span>
+            <span className="lp-nav__logo-text">DUMPSTR</span>
           </div>
           <div className="lp-nav__links">
             <a href="#features" className="lp-nav__link">Features</a>
@@ -486,7 +486,7 @@ export default function LandingPage() {
               <div className="lp-footer__brand">
                 <div className="lp-nav__logo">
                   <div className="lp-nav__logo-mark">D</div>
-                  <span className="lp-nav__logo-text">DUMPSTER</span>
+                  <span className="lp-nav__logo-text">DUMPSTR</span>
                 </div>
                 <p className="lp-footer__tagline">Built for creators who post with intention.</p>
               </div>
