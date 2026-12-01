@@ -84,7 +84,9 @@ export async function checkCredits(
 
   // Own verified AI key: the user pays their provider, so no credits and
   // no draw on our daily $ budget (auth + rate limit above still apply).
-  if (userAnthropicKey(req) || userOtherKey(req)) return { userId: userId, proceed: true, refund: noopRefund };
+  // Not for Instagram scans: those run on our Apify account whatever key is sent,
+  // and the key is only format-checked here.
+  if (!action.startsWith("ig_") && (userAnthropicKey(req) || userOtherKey(req))) return { userId: userId, proceed: true, refund: noopRefund };
 
   // Free actions (one-time taste-profile scrub) also get a per-user DAILY cap.
   if (opts && opts.free) {
