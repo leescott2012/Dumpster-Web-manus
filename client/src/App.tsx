@@ -18,31 +18,22 @@ import { installGlobalBugHandlers } from "./lib/bugLogger";
  * chunk fetch shows the app's own backdrop instead of a spinner flash.
  */
 const Home = lazy(() => import("./pages/Home"));
-const LandingPage = lazy(() => import("./pages/LandingPage"));
+const Download = lazy(() => import("./pages/Download"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Admin = lazy(() => import("./pages/Admin"));
 
 /**
- * "/" gate: marketing landing page for brand-new visitors ONLY.
- * Anyone mid-auth or already signed in must reach the app unchanged:
- *  - magic links redirect to "/" with tokens (or errors) in the hash — the
- *    Supabase client in the app processes them, so those loads render Home;
- *  - an existing session lives in localStorage under "sb-<ref>-auth-token".
+ * "/" is the marketing page. The old web app is unlisted at /app. Auth
+ * callbacks (magic-link tokens/errors in the hash) still land on "/", so they
+ * render the app so Supabase can process them.
  */
 function RootGate() {
   const hash = window.location.hash;
   const isAuthCallback =
     hash.includes("access_token") || hash.includes("token_hash") ||
     hash.includes("error") || hash.includes("type=");
-  let hasSession = false;
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i) || "";
-      if (k.startsWith("sb-") && k.endsWith("-auth-token")) { hasSession = true; break; }
-    }
-  } catch { /* storage blocked — treat as new visitor */ }
-  return isAuthCallback || hasSession ? <Home /> : <LandingPage />;
+  return isAuthCallback ? <Home /> : <Download />;
 }
 
 function Router() {
