@@ -15,7 +15,7 @@ import LegalLayout, { H2, P, Strong, UL, LI, A } from "@/components/LegalLayout"
 
 export default function Terms() {
   return (
-    <LegalLayout title="Terms of Service" lastUpdated="August 26, 2026">
+    <LegalLayout title="Terms of Service" lastUpdated="December 1, 2026">
       <P>
         By using Dumpstr you agree to these terms. They're written in plain
         English. If something's unclear, email
@@ -151,18 +151,25 @@ export default function Terms() {
 
       <H2>9. Account termination</H2>
       <P>
-        You can delete your account at any time by emailing
-        <A href="mailto:support@chamillioncollective.com"> support@chamillioncollective.com</A>.
-        We honor deletion within 7 days. We may terminate accounts that
+        You can delete your account at any time with <em>Delete account</em> in the app menu
+        (web) or Settings (iPhone); it takes effect immediately. You can also email
+        <A href="mailto:support@chamillioncollective.com"> support@chamillioncollective.com</A>
+        and we will delete it within 7 days. We may terminate accounts that
         violate the Acceptable Use rules, with notice when possible.
+      </P>
+      <P>
+        <Strong>Copyright.</Strong> If you believe content in Dumpstr infringes your
+        copyright, email <A href="mailto:support@chamillioncollective.com">support@chamillioncollective.com</A>
+        with the content's location and your contact details, and we will review and
+        remove it where appropriate.
       </P>
 
       <H2>10. Governing law and disputes</H2>
       <P>
-        These terms are governed by the laws of the State of New York, USA,
+        These terms are governed by the laws of the State of Georgia, USA,
         without regard to conflict-of-law principles. Disputes will be
-        resolved in the state or federal courts located in New York County,
-        NY, and you consent to personal jurisdiction there.
+        resolved in the state or federal courts located in Fulton County,
+        Georgia, and you consent to personal jurisdiction there.
       </P>
       <P>
         Nothing in this section limits your rights as a consumer under

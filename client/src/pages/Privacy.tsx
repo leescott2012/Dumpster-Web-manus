@@ -17,7 +17,7 @@ import LegalLayout, { H2, P, Strong, UL, LI, A } from "@/components/LegalLayout"
 
 export default function Privacy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="October 28, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 1, 2026">
       <P>
         Dumpstr is a tool for sequencing Instagram photo carousels. We want it
         to be useful without becoming another data-vacuum. This page describes
@@ -39,9 +39,9 @@ export default function Privacy() {
           across devices.</LI>
         <LI><Strong>AI features send photos to an AI provider.</Strong> When you use Auto Gen,
           AI Caption, auto-labeling, or Valet (AI Chat), the relevant images and text go to
-          Anthropic's Claude API (or Google Gemini as a backup if Claude is unavailable).
-          Neither trains on this data under their API terms.</LI>
-        <LI><Strong>Payments go to Stripe.</Strong> We never see your card number.</LI>
+          Anthropic's Claude API, or a backup such as Google Gemini, OpenAI or OpenRouter, or the
+          provider whose key you add yourself. We ask your permission before photos are first sent.</LI>
+        <LI><Strong>Payments go to Apple or Stripe.</Strong> We never see your card number.</LI>
         <LI><Strong>You can delete everything.</Strong> Tap <em>Delete account</em> in the menu
           (or in Settings in the iPhone app) and your account and data are erased right away.</LI>
       </UL>
@@ -50,14 +50,15 @@ export default function Privacy() {
 
       <H2>1. Account information</H2>
       <P>
-        When you sign in with Google, we receive your <Strong>email address</Strong> and
-        <Strong> display name</Strong>. We use this to identify your account and to
-        contact you about service issues. We do not receive your Google password,
-        contacts, drive files, or any other Google data.
+        You can sign in with Google, Apple, or an emailed or texted one-time code. We
+        receive your <Strong>email address</Strong> (or the private relay address Apple
+        gives us) and, from Google, your <Strong>display name</Strong>. We use this to
+        identify your account and to contact you about service issues. We do not receive
+        your Google or Apple password, contacts, drive files, or any other data from them.
       </P>
       <P>
-        To keep accounts secure, every account must also verify a
-        <Strong> mobile phone number</Strong>. We text a one-time code to that
+        To keep accounts secure, you can also add a
+        <Strong> mobile phone number</Strong> (optional). We text a one-time code to that
         number, and the verified number is stored with your account. We use it
         only for sign-in, account security, and account recovery. We do not sell
         it or use it for marketing. Message and data rates may apply.
@@ -92,8 +93,9 @@ export default function Privacy() {
       </P>
       <P>
         When you use an AI feature, the photos for that one request are sent to
-        Anthropic Claude (or Google Gemini as a backup) for analysis; the AI
-        provider does not keep them for training.
+        Anthropic Claude (or a backup provider such as Google Gemini, OpenAI or
+        OpenRouter, or the provider whose key you add) for analysis. Under their API
+        terms these providers do not use this data to train their models.
       </P>
       <P>
         If you use the Instagram aesthetic scan, the public Instagram profile you
@@ -107,9 +109,10 @@ export default function Privacy() {
 
       <H2>4. Payment information</H2>
       <P>
-        Subscriptions and credit packs are processed by <A href="https://stripe.com/privacy">Stripe</A>.
-        We receive only a customer ID and the high-level status of your
-        subscription (free, pro, lifetime). Stripe holds your card details.
+        Purchases made in the iPhone app are processed by Apple. Purchases on the website are
+        processed by <A href="https://stripe.com/privacy">Stripe</A>. We receive only a customer
+        or purchase ID and the high-level status of your purchase. Apple and Stripe hold your
+        payment details.
       </P>
 
       <H2>5. Usage and rate limiting</H2>
@@ -135,7 +138,14 @@ export default function Privacy() {
         application errors so we can fix them. PII reporting is disabled
         (<code style={{ background: "#1a1a1a", padding: "1px 6px", borderRadius: 3, fontSize: 13 }}>sendDefaultPii: false</code>).
         Sentry receives stack traces, browser version, and the URL where the
-        error happened — not your photos, account, or AI memory.
+        error happened. When an error happens, Sentry may also record a short replay of
+        that screen with text and images hidden, so it should not contain your photos,
+        captions or phone number.
+      </P>
+      <P>
+        When you send us a bug report, we store what you write, any screenshot you attach,
+        and basic details such as your account ID. Screenshots are kept in cloud storage
+        and a bug report can include the phone number you were using when it happened.
       </P>
 
       <H2>How we use this information</H2>
@@ -157,6 +167,10 @@ export default function Privacy() {
           inputs/outputs to train their models.</LI>
         <LI><Strong>Twilio</Strong> — delivers the verification text and sees your phone number to do so.
           <A href="https://www.twilio.com/legal/privacy"> Twilio Privacy Policy</A>.</LI>
+        <LI><Strong>OpenAI and OpenRouter</Strong> — backup or optional AI providers; receive the same
+          photos and text as Anthropic when used or when you add your own key for them.</LI>
+        <LI><Strong>Resend</Strong> — delivers sign-in code emails and sees your email address to do so.</LI>
+        <LI><Strong>Apple</Strong> — Sign in with Apple and in-app purchases in the iPhone app.</LI>
         <LI><Strong>Google (Gemini)</Strong> — backup AI provider; receives the same photos and text as Anthropic
           only when Claude is unavailable. <A href="https://policies.google.com/privacy">Google Privacy Policy</A>.</LI>
         <LI><Strong>Apify</Strong> — fetches the public Instagram profile you ask us to scan.
@@ -169,7 +183,7 @@ export default function Privacy() {
           server logs. <A href="https://vercel.com/legal/privacy-policy">Vercel Privacy Policy</A>.</LI>
         <LI><Strong>Upstash</Strong> — rate-limit counters tied to your user ID and IP.
           <A href="https://upstash.com/trust/privacy"> Upstash Privacy Policy</A>.</LI>
-        <LI><Strong>Sentry</Strong> — error reports (no PII). <A href="https://sentry.io/privacy">Sentry Privacy Policy</A>.</LI>
+        <LI><Strong>Sentry</Strong> — error reports (text and images hidden). <A href="https://sentry.io/privacy">Sentry Privacy Policy</A>.</LI>
         <LI><Strong>Google</Strong> — OAuth sign-in. <A href="https://policies.google.com/privacy">Google Privacy Policy</A>.</LI>
       </UL>
 
