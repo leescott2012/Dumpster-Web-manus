@@ -12,7 +12,7 @@ import { Link } from "wouter";
 const TESTFLIGHT_URL = "https://testflight.apple.com/join/eEXYR4xH";
 const STORE_URL = import.meta.env.VITE_APP_STORE_URL as string | undefined;
 const DOWNLOAD_URL = STORE_URL || TESTFLIGHT_URL;
-const DOWNLOAD_LABEL = STORE_URL ? "Download" : "Join the beta";
+const DOWNLOAD_LABEL = STORE_URL ? "Download free" : "Get early access";
 const GOLD = "#c9a96a";
 
 type Shot = { src: string; alt: string };
@@ -26,15 +26,15 @@ const SHOTS: Record<string, Shot> = {
 };
 
 const STEPS = [
-  ["1", "Import", "Add photos from your camera roll."],
-  ["2", "Pick", "Tap photos in the order you want."],
-  ["3", "Polish", "Reorder, caption, preview in 3D."],
-  ["4", "Post", "Send it to Instagram yourself."],
+  ["1", "Drop them in", "Bring in the photos you love."],
+  ["2", "Tap your favorites", "Tap in the order you want."],
+  ["3", "Make it flow", "Reorder, caption, preview in 3D."],
+  ["4", "Post it", "Looks planned. Because it was."],
 ];
 
 const FAQ = [
   ["What is a dump?", "A photo dump is an Instagram carousel: a set of up to 20 photos posted together. Dumpstr helps you choose and order them."],
-  ["Is Dumpstr free?", "The beta is free to join. AI actions use credits, and you can buy credit packs inside the app."],
+  ["Is Dumpstr free?", "Yes, the beta is free to join. AI actions use credits, and you can buy more inside the app."],
   ["Does it post to Instagram for me?", "No. Tap Send to Instagram and you finish the post yourself, so nothing goes out without you."],
   ["Does AI see my photos?", "Only when you use an AI feature, and the app asks your permission first. Videos are never uploaded."],
   ["Can I scan other people's Instagram accounts?", "No. The Instagram scan is for your own account only."],
@@ -171,9 +171,9 @@ export default function Download() {
         <section className="dl-hero">
           <Reveal>
             <h1>DUMP<span>STR</span></h1>
-            <p className="dl-lead">Plan your Instagram photo dump. Pick your best shots, put them in order, add the caption.</p>
+            <p className="dl-lead">Stop overthinking your photo dump. Pick your best shots, find the perfect order, post with confidence.</p>
             <a className="dl-btn gold" href={DOWNLOAD_URL} rel="noopener">{DOWNLOAD_LABEL}</a>
-            <p className="dl-note">{STORE_URL ? "Free for iPhone." : "Free iPhone beta through TestFlight. App Store release coming soon."}</p>
+            <p className="dl-note">{STORE_URL ? "Free for iPhone." : "Free on iPhone. Takes about 30 seconds to join."}</p>
           </Reveal>
           <Reveal delay={0.1}><Phone shot={SHOTS.dump} eager /></Reveal>
         </section>
@@ -181,7 +181,7 @@ export default function Download() {
         <section className="dl-sec" id="how" style={{ paddingTop: 24 }}>
           <Reveal>
             <p className="dl-kick">How it works</p>
-            <h2>Camera roll to carousel in four taps</h2>
+            <h2>From camera roll to carousel, in minutes</h2>
           </Reveal>
           <Reveal delay={0.05}>
             <div className="dl-steps" style={{ marginTop: 24 }}>
@@ -196,21 +196,21 @@ export default function Download() {
           <div className="dl-bento">
             <Reveal className="s3"><div className="dl-tile">
               <div className="dl-clip up"><Phone shot={SHOTS.pool} /></div>
-              <h3>Your photo pool</h3>
-              <p>Every photo you import lands in one pool. Filter by starred or used, and duplicates are flagged.</p>
+              <h3>Every photo, one place</h3>
+              <p>Your whole camera roll, sorted. Star your favorites and we flag the near-duplicates so you pick the best one.</p>
             </div></Reveal>
             <Reveal className="s3" delay={0.06}><div className="dl-tile">
               <div className="dl-clip up"><Phone shot={SHOTS.select} /></div>
-              <h3>Tap in order</h3>
-              <p>Select photos and they number themselves 1, 2, 3. That is the order they post in.</p>
+              <h3>Tap. Tap. Done.</h3>
+              <p>Tap photos and they number themselves 1, 2, 3. That is the exact order your followers will see.</p>
             </div></Reveal>
 
             <Reveal className="s6"><div className="dl-tile">
               <div className="dl-row">
                 <Phone shot={SHOTS.dump} />
                 <div className="tx">
-                  <h3>One dump, up to 20 photos</h3>
-                  <p>Swipe through your set the way followers will. Each dump gets a name and a counter, and you can run several at once.</p>
+                  <h3>See it the way they will</h3>
+                  <p>Swipe through up to 20 photos before you post. Build several dumps at once and come back to any of them.</p>
                 </div>
               </div>
             </div></Reveal>
@@ -219,26 +219,26 @@ export default function Download() {
               <div className="dl-row flip">
                 <Phone shot={SHOTS.menu} />
                 <div className="tx">
-                  <h3>Everything after the sequence</h3>
-                  <p>Chat with Valet to reorder or swap photos, generate captions, then send it to Instagram or export.</p>
+                  <h3>Your assistant for the finishing touches</h3>
+                  <p>Ask Valet to reorder, swap a photo or change the mood. Get caption ideas in your voice, then send it to Instagram.</p>
                   <div className="dl-chips"><span>Valet</span><span>Captions</span><span>Send to Instagram</span><span>Export</span></div>
                 </div>
               </div>
             </div></Reveal>
             <Reveal className="s2" delay={0.06}><div className="dl-tile">
               <div className="dl-clip up"><Phone shot={SHOTS.threeD} /></div>
-              <h3>Preview in 3D</h3>
-              <p>Spin the whole dump before it goes live.</p>
+              <h3>Spin it before you post</h3>
+              <p>See your whole dump in 3D first.</p>
             </div></Reveal>
 
             <Reveal className="s3"><div className="dl-tile">
               <div className="dl-clip up"><Phone shot={SHOTS.auto} /></div>
-              <h3>Auto-generate</h3>
-              <p>Choose how many photos, tap Auto-generate, and AI builds a dump from your pool.</p>
+              <h3>Too many photos? Let AI start.</h3>
+              <p>Pick a number, tap Auto-generate, and AI builds a dump from your pool. You stay in control and can change anything.</p>
             </div></Reveal>
             <Reveal className="s3" delay={0.06}><div className="dl-tile" style={{ justifyContent: "center", minHeight: 460 }}>
-              <h3 style={{ fontSize: "clamp(34px,4.4vw,54px)", color: GOLD }}>Private by design</h3>
-              <p style={{ marginTop: 6 }}>Videos stay on your phone and are never uploaded. AI only sees a photo when you ask it to, and the app checks with you first.</p>
+              <h3 style={{ fontSize: "clamp(34px,4.4vw,54px)", color: GOLD }}>Yours. Only yours.</h3>
+              <p style={{ marginTop: 6 }}>Your videos never leave your phone. AI only looks at a photo when you ask, and the app always checks with you first.</p>
               <div className="dl-chips" style={{ justifyContent: "center" }}><span>Videos stay local</span><span>Ask before AI</span><span>Delete anytime</span></div>
             </div></Reveal>
           </div>
@@ -258,7 +258,7 @@ export default function Download() {
 
         <section className="dl-cta">
           <Reveal>
-            <h2 style={{ fontSize: "clamp(30px,5vw,52px)", margin: "0 0 22px", fontWeight: 800, letterSpacing: "-.02em" }}>Ready to dump?</h2>
+            <h2 style={{ fontSize: "clamp(30px,5vw,52px)", margin: "0 0 22px", fontWeight: 800, letterSpacing: "-.02em" }}>Your next dump deserves a plan.</h2>
             <a className="dl-btn gold" href={DOWNLOAD_URL} rel="noopener">{DOWNLOAD_LABEL}</a>
           </Reveal>
         </section>
