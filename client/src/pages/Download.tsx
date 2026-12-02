@@ -20,7 +20,7 @@ const GOLD = "#c9a96a";
 const SHOTS = {
   home: { src: "/shots/home.jpg", alt: "Dumpstr home screen with dump cards and photo counts", w: 690, h: 1100 },
   filed: { src: "/shots/filed.jpg", alt: "A dump of nightlife and architecture photos, each labelled by AI", w: 690, h: 830 },
-  auto: { src: "/shots/auto.jpg", alt: "The Auto-generate and New dump buttons above the photo pool", w: 690, h: 540 },
+  auto: { src: "/shots/auto.jpg", alt: "The Auto-generate and New dump buttons above the photo pool", w: 690, h: 480 },
   actions: { src: "/shots/actions.jpg", alt: "Dump menu with Valet, Generate Captions and Export", w: 750, h: 1624 },
 };
 
@@ -94,7 +94,8 @@ const CSS = `
 .dl-sub{color:#a0a0a0;font-size:18px;line-height:1.5;max-width:56ch;margin:0 0 36px}
 .dl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .dl-card{border:1px solid #1e1e1e;background:#111;border-radius:22px;padding:22px}
-.dl-card h3{margin:0 0 6px;font-size:18px}
+.dl-card h3{margin:0 0 6px;font-size:18px;font-weight:700}
+.dl-sec{scroll-margin-top:90px}
 .dl-card p{margin:0;color:#a0a0a0;line-height:1.5;font-size:15px}
 .dl-num{width:34px;height:34px;border-radius:50%;background:${GOLD};color:#0a0a0a;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
 .dl-feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:48px 48px 0;margin-bottom:20px;border:1px solid #1e1e1e;border-radius:36px;background:linear-gradient(180deg,#141414,#0e0e0e);overflow:hidden;min-height:460px}
