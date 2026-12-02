@@ -92,11 +92,11 @@ const CSS = `
 .dl-num{width:34px;height:34px;border-radius:50%;background:${GOLD};color:#0a0a0a;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
 .dl-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .dl-tile{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(180deg,#1d1d1f,#171718);border:1px solid #242426;padding:36px 32px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.dl-tile h3{margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+.dl-tile h3{line-height:1.15;margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
 .dl-tile p{margin:0;color:#b4b4b4;font-size:16.5px;line-height:1.5;max-width:40ch}
 .dl-bento>div>.dl-tile{height:100%;box-sizing:border-box}
 .s3{grid-column:span 3}.s6{grid-column:span 6}.s4{grid-column:span 4}.s2{grid-column:span 2}
-.dl-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;border-radius:22px;overflow:hidden;margin-top:28px;height:230px}
+.dl-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;border-radius:22px;overflow:hidden;margin-top:28px;flex:1;min-height:230px}
 .dl-strip img{width:100%;height:100%;object-fit:cover;display:block}
 .dl-clip{position:relative;width:100%;overflow:hidden;display:flex;justify-content:center}
 .dl-clip.tall{height:340px;margin-bottom:26px}
