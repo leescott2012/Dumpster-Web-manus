@@ -39,10 +39,10 @@ const FEATURES = [
     shot: SHOTS.sequence,
   },
   {
-    kicker: "AI that gets the vibe",
-    title: "Auto-generate a dump in one tap",
-    body: "Tap Auto-generate and Dumpstr picks the best photos from your pool, labels each one, and builds a dump that matches your taste. Not happy? Generate again.",
-    shot: SHOTS.auto,
+    kicker: "Everything in one place",
+    title: "Dumps, pool and AI together",
+    body: "Keep several dumps going at once. Your photo pool holds everything you have not used yet, with filters for starred, used and duplicates. Tap Auto-generate and AI builds a dump from it, labelling each photo and matching your taste.",
+    shot: SHOTS.home,
   },
   {
     kicker: "Valet and captions",
@@ -205,7 +205,7 @@ export default function Download() {
               {STORE_URL ? "Free for iPhone." : "Free iPhone beta through TestFlight. App Store release coming soon."}
             </p>
           </Reveal>
-          <Reveal delay={0.1}><Phone shot={SHOTS.home} eager /></Reveal>
+          <Reveal delay={0.1}><Phone shot={SHOTS.auto} eager /></Reveal>
         </section>
 
         <section className="dl-sec" id="how">
