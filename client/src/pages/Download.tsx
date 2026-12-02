@@ -71,7 +71,8 @@ const CSS = `
 .dl-body{position:relative;width:100%;aspect-ratio:424/896;border-radius:15.4cqw;padding:2.6cqw;box-sizing:border-box;background:linear-gradient(145deg,#4a4a4d 0%,#1c1c1e 35%,#2a2a2d 70%,#505053 100%);box-shadow:0 0 0 .3cqw #0b0b0c,inset 0 0 0 .35cqw rgba(255,255,255,.18),0 40px 90px rgba(0,0,0,.65),0 0 90px rgba(201,169,106,.08)}
 .dl-screen{position:relative;width:100%;height:100%;border-radius:12.9cqw;overflow:hidden;background:#0a0a0a;box-shadow:0 0 0 .6cqw #000}
 .dl-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.dl-home{position:absolute;bottom:1.9cqw;left:50%;transform:translateX(-50%);width:32.8cqw;height:1.3cqw;border-radius:99px;background:rgba(255,255,255,.9)}
+.dl-screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(transparent,#0a0a0a 60%);pointer-events:none}
+.dl-home{z-index:2;position:absolute;bottom:1.9cqw;left:50%;transform:translateX(-50%);width:32.8cqw;height:1.3cqw;border-radius:99px;background:rgba(255,255,255,.9)}
 .dl-body i{position:absolute;background:linear-gradient(90deg,#2a2a2d,#4b4b4f);border-radius:.6cqw}
 .dl-btn-a{left:-.55cqw;top:17.5%;width:.9cqw;height:3.6%}
 .dl-btn-v1{left:-.55cqw;top:24%;width:.9cqw;height:6.4%}
@@ -137,13 +138,18 @@ function Reveal({ children, delay = 0, className }: { children: React.ReactNode;
   );
 }
 
-function Phone({ shot, eager }: { shot: Shot; eager?: boolean }) {
+function Phone({ shot, eager, video }: { shot: Shot; eager?: boolean; video?: string }) {
+  const reduce = useReducedMotion();
   return (
     <div className="dl-device">
       <div className="dl-body">
         <i className="dl-btn-a" /><i className="dl-btn-v1" /><i className="dl-btn-v2" /><i className="dl-btn-p" />
         <div className="dl-screen">
-          <img className="dl-shot" src={shot.src} alt={shot.alt} width={804} height={1748} loading={eager ? "eager" : "lazy"} decoding="async" />
+          {video && !reduce ? (
+            <video className="dl-shot" src={video} poster={shot.src} autoPlay muted loop playsInline preload="auto" aria-label={shot.alt} />
+          ) : (
+            <img className="dl-shot" src={shot.src} alt={shot.alt} width={804} height={1748} loading={eager ? "eager" : "lazy"} decoding="async" />
+          )}
           <span className="dl-home" aria-hidden="true" />
         </div>
       </div>
@@ -175,7 +181,7 @@ export default function Download() {
             <a className="dl-btn gold" href={DOWNLOAD_URL} rel="noopener">{DOWNLOAD_LABEL}</a>
             <p className="dl-note">{STORE_URL ? "Free for iPhone." : "Free on iPhone. Takes about 30 seconds to join."}</p>
           </Reveal>
-          <Reveal delay={0.1}><Phone shot={SHOTS.dump} eager /></Reveal>
+          <Reveal delay={0.1}><Phone shot={{ src: "/shots/demo-poster.jpg", alt: "Short video of the Dumpstr app: scrolling the dump and pool, then opening the dump menu" }} video="/shots/demo.mp4" eager /></Reveal>
         </section>
 
         <section className="dl-sec" id="how" style={{ paddingTop: 24 }}>
