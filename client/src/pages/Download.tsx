@@ -94,6 +94,7 @@ const CSS = `
 .dl-tile{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(180deg,#1d1d1f,#171718);border:1px solid #242426;padding:36px 32px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .dl-tile h3{margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
 .dl-tile p{margin:0;color:#b4b4b4;font-size:16.5px;line-height:1.5;max-width:40ch}
+.dl-bento>div>.dl-tile{height:100%;box-sizing:border-box}
 .s3{grid-column:span 3}.s6{grid-column:span 6}.s4{grid-column:span 4}.s2{grid-column:span 2}
 .dl-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;border-radius:22px;overflow:hidden;margin-top:28px;height:230px}
 .dl-strip img{width:100%;height:100%;object-fit:cover;display:block}
@@ -134,11 +135,12 @@ const CSS = `
 }
 `;
 
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
-  if (reduce) return <>{children}</>;
+  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
+      className={className}
       initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
@@ -226,20 +228,20 @@ export default function Download() {
             <h2>Everything you need to post a better dump</h2>
           </Reveal>
           <div className="dl-bento" style={{ marginTop: 28 }}>
-            <Reveal><div className="dl-tile s3" style={{ height: "100%" }}>
+            <Reveal className="s3"><div className="dl-tile" style={{ height: "100%" }}>
               <h3>Your photo pool</h3>
               <p>Bring in your camera roll. Near-duplicates are flagged so you keep the best one, and photos you have used are marked.</p>
               <div className="dl-strip">
                 <img src="/photos/street.jpg" alt="" loading="lazy" /><img src="/photos/neon.jpg" alt="" loading="lazy" /><img src="/photos/plate.jpg" alt="" loading="lazy" />
               </div>
             </div></Reveal>
-            <Reveal delay={0.06}><div className="dl-tile s3" style={{ height: "100%" }}>
+            <Reveal delay={0.06} className="s3"><div className="dl-tile" style={{ height: "100%" }}>
               <div className="dl-clip tall"><Phone shot={SHOTS.auto} /></div>
               <h3>Auto-generate</h3>
               <p>One tap and AI builds a dump from your pool, labelling each photo and matching your taste. Not happy? Generate again.</p>
             </div></Reveal>
 
-            <Reveal><div className="dl-tile s6">
+            <Reveal className="s6"><div className="dl-tile">
               <div className="dl-row">
                 <div className="dl-clip top"><Phone shot={SHOTS.valet} /></div>
                 <div className="tx">
@@ -249,7 +251,7 @@ export default function Download() {
               </div>
             </div></Reveal>
 
-            <Reveal><div className="dl-tile s4">
+            <Reveal className="s4"><div className="dl-tile">
               <div className="dl-row">
                 <Phone shot={SHOTS.sequence} />
                 <div className="tx">
@@ -258,18 +260,18 @@ export default function Download() {
                 </div>
               </div>
             </div></Reveal>
-            <Reveal delay={0.06}><div className="dl-tile s2" style={{ height: "100%", justifyContent: "flex-end" }}>
+            <Reveal delay={0.06} className="s2"><div className="dl-tile" style={{ height: "100%", justifyContent: "flex-end" }}>
               <img className="dl-photo" src="/photos/cars.jpg" alt="" loading="lazy" style={{ flex: 1, minHeight: 240 }} />
               <h3>Labels and scores</h3>
               <p>Every photo gets a label and a score so you can spot what is strong.</p>
             </div></Reveal>
 
-            <Reveal><div className="dl-tile s3">
+            <Reveal className="s3"><div className="dl-tile">
               <div className="dl-clip tall"><Phone shot={SHOTS.home} /></div>
               <h3>All your dumps at once</h3>
               <p>Run several dumps side by side, each up to 20 photos, and come back to them any time.</p>
             </div></Reveal>
-            <Reveal delay={0.06}><div className="dl-tile s3">
+            <Reveal delay={0.06} className="s3"><div className="dl-tile">
               <div className="dl-clip tall"><Phone shot={SHOTS.sequence} /></div>
               <h3>Your style, saved</h3>
               <p>Describe your taste or scan your own Instagram account, and every suggestion fits you.</p>
