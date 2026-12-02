@@ -31,27 +31,6 @@ const STEPS = [
   ["4", "Caption and post", "Write or generate a caption in your voice, then save the set and share it to Instagram."],
 ];
 
-const FEATURES = [
-  {
-    kicker: "Your sequence",
-    title: "See the flow before you post",
-    body: "A dump is an Instagram carousel of up to 20 photos. Drag photos into order, see the first and last frame, and spot where the set drags. Each dump shows a peak marker for its strongest photo.",
-    shot: SHOTS.sequence,
-  },
-  {
-    kicker: "Everything in one place",
-    title: "Dumps, pool and AI together",
-    body: "Keep several dumps going at once. Your photo pool holds everything you have not used yet, with filters for starred, used and duplicates. Tap Auto-generate and AI builds a dump from it, labelling each photo and matching your taste.",
-    shot: SHOTS.home,
-  },
-  {
-    kicker: "Valet and captions",
-    title: "Chat it into shape, then caption it",
-    body: "Valet is the built-in assistant: ask it to reorder, swap photos or change the mood. Then generate three caption options in your voice, and export the set when it feels right.",
-    shot: SHOTS.valet,
-  },
-];
-
 const SMALL = [
   ["Duplicate finder", "Near-identical shots are tagged so you keep the best one."],
   ["Taste profile", "Describe your style, or scan your own Instagram account to build it."],
@@ -111,10 +90,30 @@ const CSS = `
 .dl-sec{scroll-margin-top:90px}
 .dl-card p{margin:0;color:#a0a0a0;line-height:1.5;font-size:15px}
 .dl-num{width:34px;height:34px;border-radius:50%;background:${GOLD};color:#0a0a0a;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
-.dl-feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 48px;margin-bottom:20px;border:1px solid #1e1e1e;border-radius:36px;background:linear-gradient(180deg,#141414,#0e0e0e)}
-.dl-feat:nth-child(even)>div:first-child{order:2}
-.dl-feat .dl-device{width:min(100%,270px)}
-.dl-feat p.b{color:#a0a0a0;font-size:18px;line-height:1.55;margin:0;max-width:44ch}
+.dl-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.dl-tile{position:relative;overflow:hidden;border-radius:34px;background:linear-gradient(180deg,#1d1d1f,#171718);border:1px solid #242426;padding:36px 32px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.dl-tile h3{line-height:1.15;margin:0 0 10px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+.dl-tile p{margin:0;color:#b4b4b4;font-size:16.5px;line-height:1.5;max-width:40ch}
+.dl-bento>div>.dl-tile{height:100%;box-sizing:border-box}
+.s3{grid-column:span 3}.s6{grid-column:span 6}.s4{grid-column:span 4}.s2{grid-column:span 2}
+.dl-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;border-radius:22px;overflow:hidden;margin-top:28px;flex:1;min-height:230px}
+.dl-strip img{width:100%;height:100%;object-fit:cover;display:block}
+.dl-clip{position:relative;width:100%;overflow:hidden;display:flex;justify-content:center}
+.dl-clip.tall{height:340px;margin-bottom:26px}
+.dl-clip.tall .dl-device{position:absolute;bottom:-4px;width:min(78%,290px)}
+.dl-clip.top{height:420px}
+.dl-clip.top .dl-device{width:min(100%,340px);margin-top:0}
+.dl-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%;text-align:left}
+.dl-row .tx p{max-width:34ch}
+.dl-row .tx h3{text-align:left}
+.dl-photo{width:100%;height:300px;object-fit:cover;border-radius:22px;margin-bottom:24px;display:block}
+@media(max-width:820px){
+ .s3,.s4,.s2,.s6{grid-column:span 6}
+ .dl-row{grid-template-columns:1fr;text-align:center}
+ .dl-row .tx h3{text-align:center}
+ .dl-row .tx p{margin:0 auto}
+ .dl-tile{padding:28px 20px}
+}
 .dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .dl-faq details{border-bottom:1px solid #1e1e1e;padding:18px 0}
 .dl-faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
@@ -131,17 +130,17 @@ const CSS = `
  .dl-hero{grid-template-columns:1fr;text-align:center;padding-top:110px;min-height:0}
  .dl-lead{margin-left:auto;margin-right:auto}
  .dl-steps,.dl-grid{grid-template-columns:1fr}
- .dl-feat{grid-template-columns:1fr;gap:28px;padding:32px 24px}
  .dl-feat:nth-child(even)>div:first-child{order:0}
  .dl-sec{padding:48px 20px}
 }
 `;
 
-function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
-  if (reduce) return <>{children}</>;
+  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
+      className={className}
       initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
@@ -224,18 +223,60 @@ export default function Download() {
         </section>
 
         <section className="dl-sec" id="features" style={{ paddingTop: 24 }}>
-          {FEATURES.map((f) => (
-            <div className="dl-feat" key={f.title}>
-              <Reveal>
-                <div className="dl-ft">
-                  <p className="dl-kick">{f.kicker}</p>
-                  <h2>{f.title}</h2>
-                  <p className="b">{f.body}</p>
+          <Reveal>
+            <p className="dl-kick">Features</p>
+            <h2>Everything you need to post a better dump</h2>
+          </Reveal>
+          <div className="dl-bento" style={{ marginTop: 28 }}>
+            <Reveal className="s3"><div className="dl-tile" style={{ height: "100%" }}>
+              <h3>Your photo pool</h3>
+              <p>Bring in your camera roll. Near-duplicates are flagged so you keep the best one, and photos you have used are marked.</p>
+              <div className="dl-strip">
+                <img src="/photos/street.jpg" alt="" loading="lazy" /><img src="/photos/neon.jpg" alt="" loading="lazy" /><img src="/photos/plate.jpg" alt="" loading="lazy" />
+              </div>
+            </div></Reveal>
+            <Reveal delay={0.06} className="s3"><div className="dl-tile" style={{ height: "100%" }}>
+              <div className="dl-clip tall"><Phone shot={SHOTS.auto} /></div>
+              <h3>Auto-generate</h3>
+              <p>One tap and AI builds a dump from your pool, labelling each photo and matching your taste. Not happy? Generate again.</p>
+            </div></Reveal>
+
+            <Reveal className="s6"><div className="dl-tile">
+              <div className="dl-row">
+                <div className="dl-clip top"><Phone shot={SHOTS.valet} /></div>
+                <div className="tx">
+                  <h3>Valet, your built-in assistant</h3>
+                  <p>Ask Valet to reorder photos, swap one out or change the mood. Then generate three caption options in your voice and export the set.</p>
                 </div>
-              </Reveal>
-              <Reveal delay={0.1}><Phone shot={f.shot} /></Reveal>
-            </div>
-          ))}
+              </div>
+            </div></Reveal>
+
+            <Reveal className="s4"><div className="dl-tile">
+              <div className="dl-row">
+                <Phone shot={SHOTS.sequence} />
+                <div className="tx">
+                  <h3>See the flow before you post</h3>
+                  <p>Drag photos into order and see the first and last frame. Each dump shows a peak marker for its strongest photo.</p>
+                </div>
+              </div>
+            </div></Reveal>
+            <Reveal delay={0.06} className="s2"><div className="dl-tile" style={{ height: "100%", justifyContent: "flex-end" }}>
+              <img className="dl-photo" src="/photos/cars.jpg" alt="" loading="lazy" style={{ flex: 1, minHeight: 240 }} />
+              <h3>Labels and scores</h3>
+              <p>Every photo gets a label and a score so you can spot what is strong.</p>
+            </div></Reveal>
+
+            <Reveal className="s3"><div className="dl-tile">
+              <div className="dl-clip tall"><Phone shot={SHOTS.home} /></div>
+              <h3>All your dumps at once</h3>
+              <p>Run several dumps side by side, each up to 20 photos, and come back to them any time.</p>
+            </div></Reveal>
+            <Reveal delay={0.06} className="s3"><div className="dl-tile">
+              <div className="dl-clip tall"><Phone shot={SHOTS.sequence} /></div>
+              <h3>Your style, saved</h3>
+              <p>Describe your taste or scan your own Instagram account, and every suggestion fits you.</p>
+            </div></Reveal>
+          </div>
         </section>
 
         <section className="dl-sec" style={{ paddingTop: 24 }}>
