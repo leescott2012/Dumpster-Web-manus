@@ -97,10 +97,12 @@ const CSS = `
 .dl-card h3{margin:0 0 6px;font-size:18px}
 .dl-card p{margin:0;color:#a0a0a0;line-height:1.5;font-size:15px}
 .dl-num{width:34px;height:34px;border-radius:50%;background:${GOLD};color:#0a0a0a;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
-.dl-feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:48px 0}
-.dl-feat:nth-child(even) .dl-ft{order:2}
-.dl-feat .dl-phone{width:min(100%,280px);margin:0 auto}
-.dl-feat p.b{color:#a0a0a0;font-size:18px;line-height:1.55;margin:0}
+.dl-feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:48px 48px 0;margin-bottom:20px;border:1px solid #1e1e1e;border-radius:36px;background:linear-gradient(180deg,#141414,#0e0e0e);overflow:hidden;min-height:460px}
+.dl-feat>div:first-child{padding-bottom:48px}
+.dl-feat>div:last-child{align-self:end}
+.dl-feat:nth-child(even)>div:first-child{order:2}
+.dl-feat .dl-phone{width:min(100%,290px);margin:0 auto;align-self:end;border-bottom:none;border-radius:44px 44px 0 0;box-shadow:0 -10px 70px rgba(201,169,106,.10);max-height:440px}
+.dl-feat p.b{color:#a0a0a0;font-size:18px;line-height:1.55;margin:0;max-width:44ch}
 .dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .dl-faq details{border-bottom:1px solid #1e1e1e;padding:18px 0}
 .dl-faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none}
@@ -117,8 +119,9 @@ const CSS = `
  .dl-hero{grid-template-columns:1fr;text-align:center;padding-top:110px;min-height:0}
  .dl-lead{margin-left:auto;margin-right:auto}
  .dl-steps,.dl-grid{grid-template-columns:1fr}
- .dl-feat{grid-template-columns:1fr;gap:28px}
- .dl-feat:nth-child(even) .dl-ft{order:0}
+ .dl-feat{grid-template-columns:1fr;gap:28px;padding:32px 24px 0;min-height:0}
+ .dl-feat>div:first-child{padding-bottom:0}
+ .dl-feat:nth-child(even)>div:first-child{order:0}
  .dl-sec{padding:48px 20px}
 }
 `;
@@ -138,9 +141,9 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
-function Phone({ shot, eager, maxH }: { shot: { src: string; alt: string; w: number; h: number }; eager?: boolean; maxH?: number }) {
+function Phone({ shot, eager }: { shot: { src: string; alt: string; w: number; h: number }; eager?: boolean }) {
   return (
-    <div className="dl-phone" style={maxH ? { maxHeight: maxH, borderBottom: "none", borderRadius: "44px 44px 0 0" } : undefined}>
+    <div className="dl-phone">
       <img src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} loading={eager ? "eager" : "lazy"} decoding="async" />
     </div>
   );
@@ -200,7 +203,7 @@ export default function Download() {
                   <p className="b">{f.body}</p>
                 </div>
               </Reveal>
-              <Reveal delay={0.1}><Phone shot={f.shot} maxH={f.shot === SHOTS.actions ? 560 : undefined} /></Reveal>
+              <Reveal delay={0.1}><Phone shot={f.shot} /></Reveal>
             </div>
           ))}
         </section>
