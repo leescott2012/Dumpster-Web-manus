@@ -85,7 +85,8 @@ const CSS = `
 .dl-hero h1 span{color:${GOLD}}
 .dl-lead{font-size:clamp(18px,2.2vw,24px);line-height:1.35;color:#b4b4b4;margin:0 0 28px;max-width:30ch}
 .dl-note{font-size:13px;color:#8a8a8a;margin:14px 0 0}
-.dl-device{position:relative;container-type:inline-size;width:min(100%,300px);aspect-ratio:424/896;border-radius:15.4cqw;padding:2.6cqw;background:linear-gradient(145deg,#4a4a4d 0%,#1c1c1e 35%,#2a2a2d 70%,#505053 100%);box-shadow:0 0 0 .3cqw #0b0b0c,inset 0 0 0 .35cqw rgba(255,255,255,.18),0 40px 90px rgba(0,0,0,.65),0 0 90px rgba(201,169,106,.08);margin:0 auto}
+.dl-device{container-type:inline-size;width:min(100%,300px);margin:0 auto}
+.dl-body{position:relative;width:100%;aspect-ratio:424/896;border-radius:15.4cqw;padding:2.6cqw;box-sizing:border-box;background:linear-gradient(145deg,#4a4a4d 0%,#1c1c1e 35%,#2a2a2d 70%,#505053 100%);box-shadow:0 0 0 .3cqw #0b0b0c,inset 0 0 0 .35cqw rgba(255,255,255,.18),0 40px 90px rgba(0,0,0,.65),0 0 90px rgba(201,169,106,.08)}
 .dl-screen{position:relative;width:100%;height:100%;border-radius:12.9cqw;overflow:hidden;background:#0a0a0a;box-shadow:0 0 0 .6cqw #000}
 .dl-shot{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .dl-shot.pad{top:11.5cqw;height:auto;object-fit:initial}
@@ -94,7 +95,7 @@ const CSS = `
 .dl-time{font-weight:700;font-size:4.2cqw;letter-spacing:-.01em;color:#fff}
 .dl-icons{width:15.5cqw;height:auto}
 .dl-home{position:absolute;bottom:1.9cqw;left:50%;transform:translateX(-50%);width:32.8cqw;height:1.3cqw;border-radius:99px;background:rgba(255,255,255,.9)}
-.dl-device i{position:absolute;background:linear-gradient(90deg,#2a2a2d,#4b4b4f);border-radius:.6cqw}
+.dl-body i{position:absolute;background:linear-gradient(90deg,#2a2a2d,#4b4b4f);border-radius:.6cqw}
 .dl-btn-a{left:-.55cqw;top:17.5%;width:.9cqw;height:3.6%}
 .dl-btn-v1{left:-.55cqw;top:24%;width:.9cqw;height:6.4%}
 .dl-btn-v2{left:-.55cqw;top:32%;width:.9cqw;height:6.4%}
@@ -162,7 +163,7 @@ function StatusBar() {
 
 function Phone({ shot, eager }: { shot: { src: string; alt: string; w: number; h: number; pad: boolean }; eager?: boolean }) {
   return (
-    <div className="dl-device">
+    <div className="dl-device"><div className="dl-body">
       <i className="dl-btn-a" /><i className="dl-btn-v1" /><i className="dl-btn-v2" /><i className="dl-btn-p" />
       <div className="dl-screen">
         <img
@@ -174,7 +175,7 @@ function Phone({ shot, eager }: { shot: { src: string; alt: string; w: number; h
         <span className="dl-island" aria-hidden="true" />
         <span className="dl-home" aria-hidden="true" />
       </div>
-    </div>
+    </div></div>
   );
 }
 
