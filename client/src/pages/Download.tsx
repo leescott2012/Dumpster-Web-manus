@@ -16,12 +16,12 @@ const DOWNLOAD_LABEL = STORE_URL ? "Download" : "Join the beta";
 
 const GOLD = "#c9a96a";
 
-// Screens are cropped on purpose: no faces, and the phones bleed off the bottom like West's.
+// Real app screens. Photos are face-free. "pad" = capture lacks the status-bar strip, so it sits lower in the frame.
 const SHOTS = {
-  home: { src: "/shots/home.jpg", alt: "Dumpstr home screen with dump cards and photo counts", w: 690, h: 1100 },
-  filed: { src: "/shots/filed.jpg", alt: "A dump of nightlife and architecture photos, each labelled by AI", w: 690, h: 830 },
-  auto: { src: "/shots/auto.jpg", alt: "The Auto-generate and New dump buttons above the photo pool", w: 690, h: 480 },
-  actions: { src: "/shots/actions.jpg", alt: "Dump menu with Valet, Generate Captions and Export", w: 750, h: 1624 },
+  home: { src: "/shots/screen-home.jpg", alt: "Dumpstr home screen: Build Your Dumps with three dump cards", w: 690, h: 1338, pad: true },
+  sequence: { src: "/shots/screen-sequence.jpg", alt: "A dump of nightlife and architecture photos, each labelled by AI", w: 690, h: 1338, pad: true },
+  auto: { src: "/shots/screen-auto.jpg", alt: "A dump with a peak score above the Auto-generate button", w: 690, h: 1338, pad: true },
+  valet: { src: "/shots/screen-valet.jpg", alt: "Dump menu with Valet, Generate Captions and Export", w: 750, h: 1624, pad: false },
 };
 
 const STEPS = [
@@ -36,7 +36,7 @@ const FEATURES = [
     kicker: "Your sequence",
     title: "See the flow before you post",
     body: "A dump is an Instagram carousel of up to 20 photos. Drag photos into order, see the first and last frame, and spot where the set drags. Each dump shows a peak marker for its strongest photo.",
-    shot: SHOTS.filed,
+    shot: SHOTS.sequence,
   },
   {
     kicker: "AI that gets the vibe",
@@ -48,7 +48,7 @@ const FEATURES = [
     kicker: "Valet and captions",
     title: "Chat it into shape, then caption it",
     body: "Valet is the built-in assistant: ask it to reorder, swap photos or change the mood. Then generate three caption options in your voice, and export the set when it feels right.",
-    shot: SHOTS.actions,
+    shot: SHOTS.valet,
   },
 ];
 
@@ -85,9 +85,21 @@ const CSS = `
 .dl-hero h1 span{color:${GOLD}}
 .dl-lead{font-size:clamp(18px,2.2vw,24px);line-height:1.35;color:#b4b4b4;margin:0 0 28px;max-width:30ch}
 .dl-note{font-size:13px;color:#8a8a8a;margin:14px 0 0}
-.dl-phone{border:3px solid #2a2a2a;border-radius:44px;overflow:hidden;background:#111;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 80px rgba(201,169,106,.08)}
-.dl-phone img{display:block;width:100%;height:auto}
-.dl-hero .dl-phone{width:min(100%,300px);justify-self:center}
+.dl-device{position:relative;container-type:inline-size;width:min(100%,300px);aspect-ratio:424/896;border-radius:15.4cqw;padding:2.6cqw;background:linear-gradient(145deg,#4a4a4d 0%,#1c1c1e 35%,#2a2a2d 70%,#505053 100%);box-shadow:0 0 0 .3cqw #0b0b0c,inset 0 0 0 .35cqw rgba(255,255,255,.18),0 40px 90px rgba(0,0,0,.65),0 0 90px rgba(201,169,106,.08);margin:0 auto}
+.dl-screen{position:relative;width:100%;height:100%;border-radius:12.9cqw;overflow:hidden;background:#0a0a0a;box-shadow:0 0 0 .6cqw #000}
+.dl-shot{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.dl-shot.pad{top:11.5cqw;height:auto;object-fit:initial}
+.dl-island{position:absolute;top:2.6cqw;left:50%;transform:translateX(-50%);width:29.7cqw;height:8.7cqw;border-radius:99px;background:#000}
+.dl-status{position:absolute;top:0;left:0;right:0;height:13.5cqw;display:flex;align-items:center;justify-content:space-between;padding:1.2cqw 9.5cqw 0 10.5cqw;background:linear-gradient(#0a0a0a 55%,rgba(10,10,10,0))}
+.dl-time{font-weight:700;font-size:4.2cqw;letter-spacing:-.01em;color:#fff}
+.dl-icons{width:15.5cqw;height:auto}
+.dl-home{position:absolute;bottom:1.9cqw;left:50%;transform:translateX(-50%);width:32.8cqw;height:1.3cqw;border-radius:99px;background:rgba(255,255,255,.9)}
+.dl-device i{position:absolute;background:linear-gradient(90deg,#2a2a2d,#4b4b4f);border-radius:.6cqw}
+.dl-btn-a{left:-.55cqw;top:17.5%;width:.9cqw;height:3.6%}
+.dl-btn-v1{left:-.55cqw;top:24%;width:.9cqw;height:6.4%}
+.dl-btn-v2{left:-.55cqw;top:32%;width:.9cqw;height:6.4%}
+.dl-btn-p{right:-.55cqw;top:27%;width:.9cqw;height:10%}
+.dl-hero .dl-device{justify-self:center}
 .dl-sec{max-width:1080px;margin:0 auto;padding:72px 24px}
 .dl-sec h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
 .dl-kick{color:${GOLD};font-weight:700;letter-spacing:.2em;font-size:12px;text-transform:uppercase;margin:0 0 12px}
@@ -98,11 +110,9 @@ const CSS = `
 .dl-sec{scroll-margin-top:90px}
 .dl-card p{margin:0;color:#a0a0a0;line-height:1.5;font-size:15px}
 .dl-num{width:34px;height:34px;border-radius:50%;background:${GOLD};color:#0a0a0a;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
-.dl-feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:48px 48px 0;margin-bottom:20px;border:1px solid #1e1e1e;border-radius:36px;background:linear-gradient(180deg,#141414,#0e0e0e);overflow:hidden;min-height:460px}
-.dl-feat>div:first-child{padding-bottom:48px}
-.dl-feat>div:last-child{align-self:end}
+.dl-feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:56px 48px;margin-bottom:20px;border:1px solid #1e1e1e;border-radius:36px;background:linear-gradient(180deg,#141414,#0e0e0e)}
 .dl-feat:nth-child(even)>div:first-child{order:2}
-.dl-feat .dl-phone{width:min(100%,290px);margin:0 auto;align-self:end;border-bottom:none;border-radius:44px 44px 0 0;box-shadow:0 -10px 70px rgba(201,169,106,.10);max-height:440px}
+.dl-feat .dl-device{width:min(100%,270px)}
 .dl-feat p.b{color:#a0a0a0;font-size:18px;line-height:1.55;margin:0;max-width:44ch}
 .dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .dl-faq details{border-bottom:1px solid #1e1e1e;padding:18px 0}
@@ -120,8 +130,7 @@ const CSS = `
  .dl-hero{grid-template-columns:1fr;text-align:center;padding-top:110px;min-height:0}
  .dl-lead{margin-left:auto;margin-right:auto}
  .dl-steps,.dl-grid{grid-template-columns:1fr}
- .dl-feat{grid-template-columns:1fr;gap:28px;padding:32px 24px 0;min-height:0}
- .dl-feat>div:first-child{padding-bottom:0}
+ .dl-feat{grid-template-columns:1fr;gap:28px;padding:32px 24px}
  .dl-feat:nth-child(even)>div:first-child{order:0}
  .dl-sec{padding:48px 20px}
 }
@@ -142,10 +151,29 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 }
 
-function Phone({ shot, eager }: { shot: { src: string; alt: string; w: number; h: number }; eager?: boolean }) {
+function StatusBar() {
   return (
-    <div className="dl-phone">
-      <img src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} loading={eager ? "eager" : "lazy"} decoding="async" />
+    <div className="dl-status" aria-hidden="true">
+      <span className="dl-time">9:41</span>
+      <svg viewBox="0 0 66 12" className="dl-icons"><g fill="#fff"><rect x="0" y="7.5" width="3" height="4.5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29.5 2.4c2.4 0 4.6.9 6.2 2.5l-1.2 1.3a7.2 7.2 0 0 0-10 0L23.3 4.9a9 9 0 0 1 6.2-2.5Zm0 3.6c1.4 0 2.6.5 3.6 1.4l-1.3 1.3a3.5 3.5 0 0 0-4.6 0l-1.3-1.3A5.2 5.2 0 0 1 29.5 6Zm0 3.4 1.7 1.8-1.7 1.8-1.7-1.8 1.7-1.8Z" transform="translate(0 -1.3)"/></g><rect x="40.5" y=".5" width="22" height="11" rx="3.4" fill="none" stroke="#fff" strokeOpacity=".4"/><rect x="42" y="2" width="19" height="8" rx="2.2" fill="#fff"/><path d="M63.8 4.2v3.6c.8-.3 1.4-1 1.4-1.8s-.6-1.5-1.4-1.8Z" fill="#fff" fillOpacity=".45"/></svg>
+    </div>
+  );
+}
+
+function Phone({ shot, eager }: { shot: { src: string; alt: string; w: number; h: number; pad: boolean }; eager?: boolean }) {
+  return (
+    <div className="dl-device">
+      <i className="dl-btn-a" /><i className="dl-btn-v1" /><i className="dl-btn-v2" /><i className="dl-btn-p" />
+      <div className="dl-screen">
+        <img
+          src={shot.src} alt={shot.alt} width={shot.w} height={shot.h}
+          loading={eager ? "eager" : "lazy"} decoding="async"
+          className={shot.pad ? "dl-shot pad" : "dl-shot"}
+        />
+        <StatusBar />
+        <span className="dl-island" aria-hidden="true" />
+        <span className="dl-home" aria-hidden="true" />
+      </div>
     </div>
   );
 }
