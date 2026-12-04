@@ -8,7 +8,7 @@
  * the spec's open-risks note: a declined/revoked connection must block new
  * sends immediately with a clean error, not a generic constraint-violation.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { supabaseAdmin } from "../supabaseAdmin.js";
 import { captureServerError } from "../sentry.js";

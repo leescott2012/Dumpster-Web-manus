@@ -6,7 +6,7 @@
  * endpoint just gives a friendly response instead of a raw 23505 constraint
  * error reaching the UI).
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { supabaseAdmin } from "../supabaseAdmin.js";
 import { captureServerError } from "../sentry.js";

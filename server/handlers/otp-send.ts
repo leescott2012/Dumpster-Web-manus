@@ -13,7 +13,7 @@
  * Needs SUPABASE_SERVICE_ROLE_KEY (already set for this project's other API routes) and
  * the otp_sends table + otp_try_send() from supabase-otp-limit.sql.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { createClient } from "@supabase/supabase-js";
 import { createHash } from "crypto";
 

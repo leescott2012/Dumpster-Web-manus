@@ -12,7 +12,7 @@
  * PATCH — admin-only: mark a bug as seen/fixed, add an admin note.
  *   body: { id, status?, admin_note? }
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { createClient } from "@supabase/supabase-js";
 import { captureServerError } from "../sentry.js";

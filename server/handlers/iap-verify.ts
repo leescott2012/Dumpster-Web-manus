@@ -12,7 +12,7 @@
  *
  * userId is always taken from the caller's Supabase JWT — never trust a userId in the body.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { VerificationException } from "@apple/app-store-server-library";
 import { getUserFromRequest } from "../creditGate.js";
 import { enforceRateLimit } from "../rateLimit.js";

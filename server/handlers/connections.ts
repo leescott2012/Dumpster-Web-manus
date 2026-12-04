@@ -4,7 +4,7 @@
  * POST /api/connections { username }       — send a connection request to that username
  * PATCH /api/connections { id, status }    — addressee accepts/declines a pending request
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { supabaseAdmin } from "../supabaseAdmin.js";
 import { captureServerError } from "../sentry.js";

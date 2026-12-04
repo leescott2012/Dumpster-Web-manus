@@ -12,7 +12,7 @@
  *
  * Env: APIFY_TOKEN, ANTHROPIC_API_KEY  (set in Vercel dashboard)
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../server/vercelTypes.js";
 import Anthropic from "@anthropic-ai/sdk";
 import { llmComplete, llmConfigured } from "../server/llm.js";
 import { checkCredits, runCharged } from "../server/creditGate.js";

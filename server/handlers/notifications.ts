@@ -5,7 +5,7 @@
  * POST  /api/notifications { day: "YYYY-MM-DD" } — "app open" tick: creates today's reminders
  *       (Instagram reminder, credits low) exactly once per day via dedupe_key. No cron needed.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { supabaseAdmin } from "../supabaseAdmin.js";
 import { captureServerError } from "../sentry.js";

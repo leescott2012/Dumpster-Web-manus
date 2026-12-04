@@ -4,7 +4,7 @@
  * The key is never stored or logged here; the browser keeps it on-device.
  * Returns { status: "verified" | "rejected" | "quota" | "unreachable" }.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { enforceRateLimit } from "../rateLimit.js";
 

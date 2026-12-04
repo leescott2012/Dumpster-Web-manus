@@ -21,7 +21,7 @@
  * Set ADMIN_USER_ID in Vercel env to your Supabase user UUID.
  * Find it: Supabase → Authentication → Users → your row → copy UUID.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import Stripe from "stripe";
 import { getUserFromRequest } from "../creditGate.js";
 import { createClient } from "@supabase/supabase-js";

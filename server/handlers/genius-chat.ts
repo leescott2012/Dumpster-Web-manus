@@ -8,7 +8,7 @@
  *     spoken confirmation for credit / tier / billing / delete changes.
  * Returns a short spoken-style reply the client pipes to /api/tts.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import Stripe from "stripe";
 import { getUserFromRequest } from "../creditGate.js";
 import { createClient } from "@supabase/supabase-js";

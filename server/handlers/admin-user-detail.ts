@@ -7,7 +7,7 @@
  * Query params:
  *   ?userId=<supabase-user-uuid>
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { supabaseAdmin } from "../supabaseAdmin.js";
 import { enforceRateLimit } from "../rateLimit.js";

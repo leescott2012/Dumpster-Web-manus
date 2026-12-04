@@ -9,7 +9,7 @@
  * Apple subscriptions can't be cancelled server-side; the clients tell the
  * user to cancel in iPhone Settings.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import Stripe from "stripe";
 import { getUserFromRequest } from "../creditGate.js";
 import { enforceRateLimit } from "../rateLimit.js";
