@@ -108,6 +108,8 @@ const CSS = `
 .dl-foot a{color:#a8a8a8}
 @media(max-width:820px){
  .dl-links{display:none}
+ .dl-word{display:none}
+ .dl-nav .dl-btn{white-space:nowrap;padding:0 18px}
  .dl-hero{grid-template-columns:1fr;text-align:center;padding-top:110px;min-height:0}
  .dl-lead{margin-left:auto;margin-right:auto}
  .dl-steps{grid-template-columns:1fr 1fr}
@@ -163,7 +165,7 @@ export default function Download() {
       <style>{CSS}</style>
 
       <header className="dl-nav">
-        <a href="#top" className="dl-brand"><img src="/icon-192.png" alt="" />DUMPSTR</a>
+        <a href="#top" className="dl-brand" aria-label="Dumpstr"><img src="/icon-192.png" alt="" /><span className="dl-word">DUMPSTR</span></a>
         <nav className="dl-links" aria-label="Main">
           <a href="#how">How it works</a>
           <a href="#features">Features</a>
