@@ -1,4 +1,4 @@
-import { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '../vercelTypes.js';
 import { getUserFromRequest } from '../creditGate.js';
 import { enforceRateLimit } from '../rateLimit.js';
 import { captureServerError } from '../sentry.js';

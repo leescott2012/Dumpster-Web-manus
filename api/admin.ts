@@ -7,7 +7,7 @@
  * original public URLs (/api/admin-stats, /api/genius-chat, /api/tts, etc.) are
  * preserved via rewrites in vercel.json, so no client changes are required.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../server/vercelTypes.js";
 import adminStats from "../server/handlers/admin-stats.js";
 import adminUserDetail from "../server/handlers/admin-user-detail.js";
 import bugReport from "../server/handlers/bug-report.js";

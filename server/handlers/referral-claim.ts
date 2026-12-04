@@ -3,7 +3,7 @@
  * pay the inviter REWARD credits. Fails closed: if the referral_rewards table
  * (supabase-referrals.sql) is missing, nobody is paid.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { addCredits, supabaseAdmin } from "../supabaseAdmin.js";
 import { notify, usernameOf } from "../notify.js";

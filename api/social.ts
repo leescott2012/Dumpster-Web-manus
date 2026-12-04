@@ -5,7 +5,7 @@
  * bundled behind this one function and dispatched by the `fn` query param.
  * Friendly public URLs are preserved via rewrites in vercel.json.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../server/vercelTypes.js";
 import checkUsername from "../server/handlers/check-username.js";
 import connections from "../server/handlers/connections.js";
 import dm from "../server/handlers/dm.js";

@@ -2,7 +2,7 @@
  * POST /api/ai-suggest-refund { token } — user discarded a freshly generated
  * Auto Gen dump; give the credits back. See server/dumpRefund.ts.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { refundCredits, supabaseAdmin } from "../supabaseAdmin.js";
 import { claimRefundToken, readRefundToken } from "../dumpRefund.js";

@@ -95,7 +95,7 @@ export default function ConsoleTerminal({
       {/* Terminal Output Stream */}
       <div 
         ref={scrollRef}
-        className="flex-1 p-3 overflow-y-auto space-y-1.5 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent text-slate-300"
+        className="flex-1 p-3 overflow-y-auto space-y-1.5 text-slate-300"
       >
         <div className="text-[10px] text-slate-500 pb-2 border-b border-slate-900/40 font-mono">
           SESSION STARTED {new Date().toLocaleDateString()}

@@ -7,7 +7,7 @@
  * first image attachment and streams the bytes through, admin-gated same as
  * /api/bug-report.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { captureServerError } from "../sentry.js";
 

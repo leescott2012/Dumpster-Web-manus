@@ -12,7 +12,7 @@
  * cert, same chain as iap-verify.ts) is the only authentication needed —
  * there's no user JWT, since this is a server-to-server call from Apple.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { VerificationException, NotificationTypeV2 } from "@apple/app-store-server-library";
 import { addCredits, supabaseAdmin } from "../supabaseAdmin.js";
 import { captureServerError } from "../sentry.js";

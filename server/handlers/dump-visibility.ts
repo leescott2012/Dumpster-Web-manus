@@ -6,7 +6,7 @@
  * and carries real safety weight (cross-account id-conflict checks, stale-row
  * deletion). This is a single, isolated update scoped to the caller's own row.
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { supabaseAdmin } from "../supabaseAdmin.js";
 import { captureServerError } from "../sentry.js";

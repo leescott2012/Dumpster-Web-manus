@@ -5,7 +5,7 @@
  * Allowed for the dump's owner, or for an accepted connection of the owner when
  * the dump is public. Everything goes through the service role (table has RLS on, no policies).
  */
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../vercelTypes.js";
 import { getUserFromRequest } from "../creditGate.js";
 import { supabaseAdmin } from "../supabaseAdmin.js";
 import { captureServerError } from "../sentry.js";
