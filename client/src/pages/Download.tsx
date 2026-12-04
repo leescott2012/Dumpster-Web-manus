@@ -2,7 +2,7 @@
  * Marketing page at "/". Layout follows the West download page: floating nav pill, big
  * headline beside a phone, a puzzle grid of tiles, FAQ, footer. The screens are real
  * captures from the iPhone app (face-free photos), so each tile's picture shows what its
- * words say. The old web app lives at /app (unlisted).
+ * words say. The web app lives at /app, linked as "Sign in".
  * Set VITE_APP_STORE_URL once the App Store listing exists; until then the button points
  * at the public TestFlight beta and says so. No fake ratings or reviews.
  */
@@ -170,7 +170,10 @@ export default function Download() {
           <a href="#faq">FAQ</a>
           <a href="mailto:support@chamillioncollective.com">Contact</a>
         </nav>
-        <a className="dl-btn" href={DOWNLOAD_URL} rel="noopener">{DOWNLOAD_LABEL}</a>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <Link href="/app" style={{ fontSize: 14, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", padding: "12px 0" }}>Sign in</Link>
+          <a className="dl-btn" href={DOWNLOAD_URL} rel="noopener">{DOWNLOAD_LABEL}</a>
+        </div>
       </header>
 
       <main id="top">
