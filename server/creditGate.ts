@@ -55,6 +55,16 @@ var COSTS: Record<string, number> = {
 };
 
 /**
+ * Beta window: the iPhone app's testers are not charged and have no free-scan cap.
+ * Sign-in, per-user rate limits and the daily $ budget still apply, and it ends by itself.
+ * The header is easy to copy, which is why those limits stay on.
+ */
+export var BETA_FREE_UNTIL = Date.parse("2027-01-01T00:00:00Z");
+export function isIosBeta(req: IncomingMessage, now: number = Date.now()): boolean {
+  return req.headers["x-dumpstr-beta"] === "ios" && now < BETA_FREE_UNTIL;
+}
+
+/**
  * Run the full gate. Returns userId + whether to proceed.
  * If proceed=false, response has already been written.
  *
@@ -112,7 +122,7 @@ export async function checkCredits(
   var isProd = (process.env.VERCEL_ENV || process.env.NODE_ENV) === "production";
   var creditsDisabled = !isProd && process.env.DISABLE_CREDIT_LIMIT === "1";
   var refund = noopRefund;
-  if (!creditsDisabled && !(opts && opts.free)) {
+  if (!creditsDisabled && !isIosBeta(req) && !(opts && opts.free)) {
     var cost = opts && opts.cost !== undefined ? opts.cost : (COSTS[action] || 2);
     var result = await deductCredits(userId, action, cost, opts && opts.note);
     if (!result.ok && !result.insufficient) {
@@ -270,7 +280,7 @@ export async function checkAutoCredits(
     return { userId: userId, proceed: false, refund: noopRefund };
   }
 
-  var used = await freeScanPhotosUsed(userId);
+  var used = isIosBeta(req) ? 0 : await freeScanPhotosUsed(userId);
   if (used === null) {
     res.writeHead(503, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ error: "Couldn't check your free scan — try again.", code: "free_scan_check_failed" }));
