@@ -328,7 +328,7 @@ ${p.location ? `Location: ${p.location}\n` : ""}${p.mentions.length ? `Mentions:
     : null;
   // Carousel order/content (vision) runs alongside the text distill: free of extra wall time, own 25s cap,
   // skipped if the actor ate the budget (120s fn limit), "" on any failure.
-  const MODEL = "claude-sonnet-4-5-20250929";
+  const MODEL = "claude-sonnet-4-6";
   const formulaP: Promise<string> = !anthropic || Date.now() - t0 > 70_000
     ? Promise.resolve("")
     : carouselFormula(anthropic, MODEL, pickCarousels(ranked));
