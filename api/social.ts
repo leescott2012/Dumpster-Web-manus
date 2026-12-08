@@ -12,6 +12,7 @@ import dm from "../server/handlers/dm.js";
 import notifications from "../server/handlers/notifications.js";
 import dumpComments from "../server/handlers/dump-comments.js";
 import dumpVisibility from "../server/handlers/dump-visibility.js";
+import dumpUpload from "../server/handlers/dump-upload.js";
 import iapVerify from "../server/handlers/iap-verify.js";
 import apiKeyTest from "../server/handlers/api-key-test.js";
 import aiSuggestRefund from "../server/handlers/ai-suggest-refund.js";
@@ -29,6 +30,7 @@ const ROUTES: Record<string, Handler> = {
   "dm": dm as Handler,
   "notifications": notifications as Handler,
   "dump-visibility": dumpVisibility as Handler,
+  "dump-upload": dumpUpload as Handler,
   "dump-comments": dumpComments as Handler,
   "iap-verify": iapVerify as Handler,
   "apple-webhook": appleWebhook as Handler,

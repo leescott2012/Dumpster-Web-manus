@@ -54,6 +54,10 @@
       "destination": "/api/social?fn=dump-visibility"
     },
     {
+      "source": "/api/dump-upload",
+      "destination": "/api/social?fn=dump-upload"
+    },
+    {
       "source": "/api/dump-comments",
       "destination": "/api/social?fn=dump-comments"
     },

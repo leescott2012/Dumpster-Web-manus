@@ -272,7 +272,7 @@ export function flushWorkspaceSave(): void {
 
 var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Client mirror of api/workspace.ts normId() — must stay byte-identical. */
+/** Client mirror of server/normId.ts normId() — must stay byte-identical. */
 export async function normDumpId(id: string): Promise<string> {
   if (UUID_RE.test(id)) return id.toLowerCase();
   var buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode("dumpster:" + id));
