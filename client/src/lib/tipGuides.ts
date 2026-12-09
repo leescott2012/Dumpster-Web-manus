@@ -18,7 +18,7 @@ export const TIP_GUIDES: Record<string, TipGuide> = {
     tryIt: "captions",
   },
   igscrub: {
-    steps: ["Open the menu, then AI Tools.", "Choose Instagram Scrub and enter any public account.", "Pull its photos into your pool and save its look as a Dump Style."],
+    steps: ["Open the menu, then AI Tools.", "Choose Instagram Scrub and type your @name.", "Save its style as a Dump Style. It never adds photos to your pool."],
     tryIt: "igscrub",
   },
   recycle: {

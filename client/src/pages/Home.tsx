@@ -1199,7 +1199,6 @@ function HomeContent() {
       <IGScrubSheet
         open={igScrubOpen}
         onClose={function() { setIGScrubOpen(false); }}
-        onAddToPool={function(photos) { addUploadedPhotos(photos); toast("Added " + photos.length + " item" + (photos.length !== 1 ? "s" : "") + " to pool"); }}
       />
       <CaptionSheet
         open={captionSheetOpen}
