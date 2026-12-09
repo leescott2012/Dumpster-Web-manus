@@ -516,10 +516,10 @@ function AIToolsPanel({ onIGScrub }: { onIGScrub: () => void }) {
     {
       id: "igscrub",
       title: "Instagram Scrub",
-      desc: "Pull photos from Instagram posts, or type an @name to grab its photos and save its style as a Dump Style below.",
+      desc: "Type your @name to save your account's style as a Dump Style below. It never adds photos.",
       tone: "#C87EC8",
       icon: <Instagram size={20} strokeWidth={1.5} />,
-      meta: "Photos + styles from any public account",
+      meta: "Style only, never photos",
       enabled: true,
       disabledHint: "",
       onClick: onIGScrub,

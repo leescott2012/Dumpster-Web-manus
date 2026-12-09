@@ -20,11 +20,7 @@ import { captureServerError } from "../server/sentry.js";
 import { bestTimesLine } from "../server/bestTimes.js";
 import { carouselFormula, composePlaybook, pickCarousels } from "../server/carouselVision.js";
 
-const IMAGE_EXT = /\.(jpg|jpeg|png|webp|gif|avif)(\?|$)/i;
-const VIDEO_EXT = /\.(mp4|mov|webm)(\?|$)/i;
-const IG_URL    = /instagram\.com\/(p|reel|tv|stories)\//i;
 
-type Category = "Image" | "Video";
 
 // Apify run budget. Vercel kills the function at maxDuration (120s, vercel.json) and
 // SKIPS the refund, so Apify + Claude must finish well inside it: 90s + 20s.
@@ -64,73 +60,6 @@ function isTimeout(e: unknown): boolean {
   const n = (e as { name?: string })?.name;
   return n === "TimeoutError" || n === "AbortError";
 }
-
-interface ScrapedItem {
-  src: string;
-  category: Category;
-  postUrl?: string;
-}
-
-// ── Apify ────────────────────────────────────────────────────────────────────
-
-async function scrapeWithApify(igUrls: string[], resultsLimit = 50): Promise<{ items: ScrapedItem[]; errors: string[] }> {
-  const token = process.env.APIFY_TOKEN;
-  if (!token) {
-    return { items: [], errors: ["APIFY_TOKEN environment variable is not set"] };
-  }
-
-  // run-sync-get-dataset-items blocks until the actor finishes (up to `timeout` seconds)
-  // memory=1024: more RAM = faster runs (256 MB timed out at 40s once); cost is per result, not RAM
-  const url =
-    `https://api.apify.com/v2/acts/apify~instagram-scraper/run-sync-get-dataset-items` +
-    `?token=${token}&timeout=${APIFY_TIMEOUT_S}&memory=1024`;
-
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      directUrls: igUrls,
-      resultsType: "posts",
-      resultsLimit,
-      addParentData: false,
-    }),
-    // node fetch signal for overall request timeout
-    signal: AbortSignal.timeout(APIFY_ABORT_MS),
-  });
-
-  if (!res.ok) {
-    const txt = await res.text().catch(() => "");
-    console.warn("[ig-scrub] apify", res.status, txt.slice(0, 200));
-    return { items: [], errors: [res.status === 408 ? "Instagram took too long to answer" : `Scraper unavailable (${res.status})`] };
-  }
-
-  // Dataset items — array of post objects
-  const posts = usablePosts(await res.json()) as ApifyPost[];
-  const items: ScrapedItem[] = [];
-  if (posts.length === 0) return { items, errors: ["Instagram returned nothing (private, deleted, or blocked)"] };
-
-  for (const post of posts) {
-    const postUrl = post.url
-      || (post.shortCode ? `https://www.instagram.com/p/${post.shortCode}/` : undefined);
-
-    if (post.type === "GraphSidecar" && Array.isArray(post.images) && post.images.length > 0) {
-      // Carousel — extract each slide
-      for (const img of post.images) {
-        if (img) items.push({ src: img, category: "Image", postUrl });
-      }
-    } else if (post.type === "GraphVideo" && post.videoUrl) {
-      items.push({ src: post.videoUrl, category: "Video", postUrl });
-      // Also include the thumbnail
-      if (post.displayUrl) items.push({ src: post.displayUrl, category: "Image", postUrl });
-    } else if (post.displayUrl) {
-      items.push({ src: post.displayUrl, category: "Image", postUrl });
-    }
-  }
-
-  return { items, errors: [] };
-}
-
-// ── Apify post shape (partial) ───────────────────────────────────────────────
 
 interface ApifyPost {
   type?: "GraphImage" | "GraphVideo" | "GraphSidecar";
@@ -409,9 +338,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   // Profile scrub = one-time taste-profile creation: FREE (no credits) but still
-  // auth + rate limit (3/10min, 5/day) + global daily $ budget. Media scrub stays 5 credits.
-  const isProfile = typeof (req.body || {}).profileURL === "string" && !!req.body.profileURL;
-  const gate = await checkCredits(req, res, isProfile ? "ig_profile" : "ig_scrub", isProfile ? { free: true } : undefined);
+  // auth + rate limit (3/10min, 5/day) + global daily $ budget.
+  // Style only. Photos are never pulled from Instagram into anyone's library:
+  // the only photos in the app are ones the user picked from their own device.
+  if (typeof (req.body || {}).profileURL !== "string" || !req.body.profileURL) {
+    return res.status(410).json({ error: "Adding photos from Instagram was removed. Add photos from your own library.", code: "removed" });
+  }
+  const gate = await checkCredits(req, res, "ig_profile", { free: true });
   if (!gate.proceed) return;
 
   // Same contract as the AI routes: refund unless we wrote a useful 200.
@@ -419,73 +352,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 }
 
 async function runScrub(req: VercelRequest, res: VercelResponse, userId: string | null): Promise<boolean> {
-  const { urls, profileURL, resultsLimit } = (req.body || {}) as {
-    urls?: string[];
-    profileURL?: string;
-    resultsLimit?: number;
-  };
-
-  // Mode B: profile scrub (native "Generate from Instagram")
-  if (typeof profileURL === "string" && profileURL) {
-    try {
-      await handleProfileScrub(req, res, profileURL, resultsLimit ?? 12);
-      return res.statusCode === 200;
-    } catch (err) {
-      if (isTimeout(err)) {
-        return fail(res, 504, "Instagram took too long to answer. Try again in a minute.", "scrape_timeout");
-      }
-      // Also to the function log (message only, never the body) so a 500 is diagnosable without Sentry.
-      console.error("[ig-scrub] profile failed:", (err as { status?: number })?.status ?? "", String((err as Error)?.message ?? err).slice(0, 300));
-      captureServerError(err, "ig-scrub.profile", { userId });
-      return fail(res, 500, "Something went wrong reading that profile. Try again in a minute.", "scrub_error");
-    }
-  }
-
-  if (!urls || !Array.isArray(urls)) {
-    return fail(res, 400, "Paste at least one Instagram post link.", "bad_request");
-  }
+  const { profileURL, resultsLimit } = req.body as { profileURL: string; resultsLimit?: number };
 
   try {
-    const results: ScrapedItem[] = [];
-    const errors: string[] = [];
-    const igUrls: string[] = [];
-    let profileCount = 0;
-
-    for (const raw of urls.slice(0, 30)) {
-      const url = raw.trim();
-      if (!url) continue;
-
-      if (IMAGE_EXT.test(url)) {
-        results.push({ src: url, category: "Image" });
-      } else if (VIDEO_EXT.test(url)) {
-        results.push({ src: url, category: "Video" });
-      } else if (IG_URL.test(url)) {
-        igUrls.push(url);
-      } else if (!/cdninstagram|scontent/i.test(url) && normalizeProfileURL(url)) {
-        // "@name", "name" or instagram.com/name → that profile's recent posts
-        igUrls.push(normalizeProfileURL(url) as string);
-        profileCount++;
-      } else {
-        errors.push(url + " (unrecognised URL format)");
-      }
-    }
-
-    // Batch all IG URLs into one Apify run
-    if (igUrls.length > 0) {
-      const { items, errors: apifyErrors } = await scrapeWithApify(igUrls, profileCount ? Math.min(50, igUrls.length - profileCount + profileCount * 12) : 50);
-      results.push(...items);
-      errors.push(...apifyErrors);
-    }
-
-    // An empty scrub (everything failed / nothing found) still returns 200 so
-    // the sheet can show the per-URL errors, but it isn't charged.
-    res.status(200).json({ results, errors });
-    return results.length > 0;
+    await handleProfileScrub(req, res, profileURL, resultsLimit ?? 12);
+    return res.statusCode === 200;
   } catch (err) {
-    // Previously unhandled — an Apify/network failure here would 500 with no
-    // observability at all (backend security audit, 2026-07-01).
-    if (isTimeout(err)) return fail(res, 504, "Instagram took too long to answer. Try again in a minute.", "scrape_timeout");
-    captureServerError(err, "ig-scrub", { userId });
-    return fail(res, 500, "Something went wrong with the scrub. Try again in a minute.", "scrub_error");
+    if (isTimeout(err)) {
+      return fail(res, 504, "Instagram took too long to answer. Try again in a minute.", "scrape_timeout");
+    }
+    // Also to the function log (message only, never the body) so a 500 is diagnosable without Sentry.
+    console.error("[ig-scrub] profile failed:", (err as { status?: number })?.status ?? "", String((err as Error)?.message ?? err).slice(0, 300));
+    captureServerError(err, "ig-scrub.profile", { userId });
+    return fail(res, 500, "Something went wrong reading that profile. Try again in a minute.", "scrub_error");
   }
 }
