@@ -10,7 +10,7 @@ import { normId } from "./normId.js";
 import type { Result } from "./dumpUpload.js";
 
 type Body = Record<string, unknown>;
-const SAFE_ID = /^[a-zA-Z0-9_-]{1,128}$/;
+const SAFE_ID = /^[a-zA-Z0-9._-]{1,128}$/; // dots: iPhone dump ids
 const fail = (status: number, error: string, code: string): Result => ({ status, body: { error, code } });
 const ok = (body: Record<string, unknown> = {}): Result => ({ status: 200, body: { ok: true, ...body } });
 const idList = (v: unknown, max: number): string[] | null =>
