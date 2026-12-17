@@ -160,6 +160,15 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       if (!ownP.error && ownP.data && ownP.data.some(function (r) { return r.user_id !== userId; })) {
         return json(409, { error: "Photo id conflict with another account", code: "id_conflict" });
       }
+      // This tab had seen it and it's gone now: another device removed or merged it. Don't bring it back.
+      if (!ownP.error && ownP.data) {
+        var stillThere = new Set(ownP.data.map(function (r) { return r.id as string; }));
+        photoRows = photoRows.filter(function (r) {
+          var keep = stillThere.has(r.id) || !knownPhotos.has(r.id);
+          if (!keep) delete seen[r.id];
+          return keep;
+        });
+      }
     }
 
     if (photoRows.length > 0) {
