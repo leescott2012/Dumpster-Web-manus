@@ -9,7 +9,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { normId } from "./normId.js";
 
 const BUCKET = "workspace-uploads";
-const SAFE_ID = /^[a-zA-Z0-9_-]{1,128}$/;
+// Dots too: the iPhone names its dumps "d-1797540000.123456". Ids are hashed by normId before any use.
+const SAFE_ID = /^[a-zA-Z0-9._-]{1,128}$/;
 const JPEG_PREFIX = "data:image/jpeg;base64,";
 const MAX_BYTES = 3 * 1024 * 1024; // base64 of this stays under Vercel's 4.5 MB body cap
 const MAX_PHOTOS = 20;

@@ -85,5 +85,7 @@ const snapshot = () => JSON.stringify([tables, Array.from(files)]);
   assert.strictEqual((await addPhoto(db, "me", { photoId: "p3", dataUrl: jpeg(5) })).status, 200);
   assert.strictEqual(String(files.get("me/" + normId("p3") + ".jpg")), "old");
 
+  // Real iPhone dump ids carry a dot; refusing them kept every phone-made dump off the website.
+  assert.strictEqual((await addDump(db, "me", { dumpId: "d-1797540000.123456", title: "Recent", photoIds: ["p1"] })).status, 200);
   console.log("dump upload checks passed");
 })().catch((e) => { console.error(e); process.exit(1); });
