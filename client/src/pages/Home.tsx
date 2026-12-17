@@ -53,7 +53,7 @@ import { downscaleImageFile, HEIC_UNSUPPORTED } from "@/lib/imageDownscale";
 import { createLimiter, yieldToUI, isLowMemoryDevice } from "@/lib/uploadQueue";
 import { extractPhotoMeta } from "@/lib/exif";
 import { syncAIProfileOnSignIn, flushAIProfileSave } from "@/lib/aiProfileSync";
-import { loadWorkspace, scheduleWorkspaceSave, flushWorkspaceSave, uploadPhotoToCloud, loadArchivedDumpIds, scheduleArchivedDumpIdsSave, flushArchivedDumpIdsSave, setDumpPublic } from "@/lib/workspaceSync";
+import { loadWorkspace, canRefreshWorkspace, hasPendingWorkspaceSave, scheduleWorkspaceSave, flushWorkspaceSave, uploadPhotoToCloud, loadArchivedDumpIds, scheduleArchivedDumpIdsSave, flushArchivedDumpIdsSave, setDumpPublic } from "@/lib/workspaceSync";
 import { scanPhotos } from "@/lib/aiLabel";
 import { CREDIT_COSTS } from "@/lib/credits";
 import { FREE_FIRST_SCAN_PHOTOS } from "@shared/aiLabelCost";
@@ -323,6 +323,20 @@ function HomeContent() {
       if (ids) mergeArchivedDumpIds(ids);
     }).catch(function () { /* stay device-local */ });
   }, [user, replaceState, mergeArchivedDumpIds]);
+
+  // Coming back to this tab: pick up what the iPhone (or another tab) added meanwhile.
+  useEffect(function () {
+    if (!user) return;
+    var uid = user.id;
+    var onVisible = function () {
+      if (document.visibilityState !== "visible" || !canRefreshWorkspace()) return;
+      loadWorkspace(uid).then(function (ws) {
+        if (ws && !hasPendingWorkspaceSave()) replaceState(ws.dumps, ws.pool);
+      }).catch(function () { /* keep what's on screen */ });
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return function () { document.removeEventListener("visibilitychange", onVisible); };
+  }, [user, replaceState]);
 
   // Push workspace changes to the cloud (debounced) + flush on tab close.
   useEffect(function () {

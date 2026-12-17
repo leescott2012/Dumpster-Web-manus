@@ -54,6 +54,19 @@ function toPhoto(r: PhotoRow): Photo {
  * Load the owner's workspace from the existing tables. Returns null when sync
  * is disabled, nothing is found, or on any error — caller keeps device-local.
  */
+// What this tab last saw in the account, sent with every save so the server can tell "I removed
+// this" from "another device added this and I never knew". Null until a load or save succeeds.
+var _base: { userId: string; photos: string[]; dumps: Record<string, string[]> } | null = null;
+var _saving = 0;
+var _loadedAt = 0;
+
+export function hasPendingWorkspaceSave(): boolean { return !!_pending || _saving > 0; }
+
+/** True when it's safe and worthwhile to re-read the account (nothing waiting to be saved). */
+export function canRefreshWorkspace(): boolean {
+  return !_pending && _saving === 0 && Date.now() - _loadedAt > 20000;
+}
+
 export async function loadWorkspace(
   userId: string | null
 ): Promise<{ dumps: Dump[]; pool: Photo[] } | null> {
@@ -123,6 +136,10 @@ export async function loadWorkspace(
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0); })
       .map(toPhoto);
 
+    var seenDumps: Record<string, string[]> = {};
+    dumps.forEach(function (d) { seenDumps[d.id] = d.photos.map(function (p) { return p.id; }); });
+    _base = { userId: userId as string, photos: photoRows.map(function (r) { return r.id; }), dumps: seenDumps };
+    _loadedAt = Date.now();
     return { dumps: dumps, pool: pool };
   } catch {
     return null;
@@ -176,7 +193,13 @@ export async function saveWorkspaceNow(
   if (dumps.length === 0 && pool.length === 0) return;
   var headers = await getAuthHeaders();
   if (!headers.Authorization) return; // not signed in → nothing to sync
-  var body = JSON.stringify(serialize(dumps, pool));
+  var sent = serialize(dumps, pool);
+  var base = _base && _base.userId === userId ? { photos: _base.photos, dumps: _base.dumps } : undefined;
+  var body = JSON.stringify(Object.assign({}, sent, { base: base }));
+  // Browsers refuse keepalive requests over 64 KB, which made big libraries stop saving.
+  var small = new Blob([body]).size < 60000;
+  _saving++;
+  try {
   // One retry — this is the only thing that makes an add/delete durable
   // (see api/workspace.ts), so a single dropped request otherwise silently
   // reverts the edit on next load. A network blip shouldn't do that.
@@ -186,14 +209,24 @@ export async function saveWorkspaceNow(
         method: "POST",
         headers: Object.assign({ "Content-Type": "application/json" }, headers),
         body: body,
-        keepalive: true,
+        keepalive: small,
       });
-      if (res.ok) return;
+      if (res.ok) {
+        var savedDumps: Record<string, string[]> = {};
+        var savedPhotos = sent.pool.map(function (p) { return p.id; });
+        sent.dumps.forEach(function (d) {
+          savedDumps[d.id] = d.photos.map(function (p) { return p.id; });
+          savedPhotos = savedPhotos.concat(savedDumps[d.id]);
+        });
+        _base = { userId: userId as string, photos: savedPhotos, dumps: savedDumps };
+        return;
+      }
     } catch (e) {
       if (attempt === 1) console.warn("[workspaceSync] save failed after retry:", e);
     }
     if (attempt === 0) await new Promise(function (r) { setTimeout(r, 1000); });
   }
+  } finally { _saving--; }
 }
 
 /**

@@ -30,6 +30,7 @@ import { getUserFromRequest } from "../server/creditGate.js";
 import { supabaseAdmin } from "../server/supabaseAdmin.js";
 import { captureServerError } from "../server/sentry.js";
 import { normId } from "../server/normId.js";
+import { mergeOrder } from "../server/mergeOrder.js";
 
 export const config = { runtime: "nodejs", maxDuration: 30, memory: 512 };
 
@@ -56,7 +57,9 @@ function cleanMeta(m: Record<string, unknown> | undefined): Record<string, numbe
   return Object.keys(out).length ? out : null;
 }
 interface InDump { id: string; title?: string; subtitle?: string; photos: InPhoto[] }
-interface InBody { dumps: InDump[]; pool: InPhoto[] }
+/** What the tab last saw in the account. Anything it never saw (added by another device) is kept. */
+interface InBase { photos: string[]; dumps: Record<string, string[]> }
+interface InBody { dumps: InDump[]; pool: InPhoto[]; base?: InBase }
 
 function parseBody(req: IncomingMessage): Promise<InBody> {
   return new Promise(function (resolve, reject) {
@@ -108,6 +111,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     // WIPE GUARD — never let an empty payload blank the account.
     var totalPhotos = pool.length + dumps.reduce(function (n, d) { return n + (d.photos ? d.photos.length : 0); }, 0);
     if (dumps.length === 0 && pool.length === 0) return json(400, { error: "Refusing to save empty workspace", code: "empty" });
+
+    // Without a base (a tab opened before this shipped, or one that never finished loading) nothing is removed.
+    var knownPhotos = new Set((body.base && Array.isArray(body.base.photos) ? body.base.photos : []).map(String).map(normId));
+    var knownDumps: Record<string, string[]> = {};
+    var baseDumps = (body.base && body.base.dumps) || {};
+    Object.keys(baseDumps).forEach(function (k) {
+      if (Array.isArray(baseDumps[k])) knownDumps[normId(k)] = baseDumps[k].map(String).map(normId);
+    });
 
     // 1) Collect every unique photo (dump photos + pool), upload base64, upsert.
     var seen: Record<string, boolean> = {};
@@ -185,21 +196,30 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     // 3) Delete dumps removed locally (+ their links). Photos are untouched.
     var existing = await supabaseAdmin.from("dumps").select("id").eq("user_id", userId);
     if (!existing.error && existing.data) {
-      var stale = existing.data.map(function (r) { return r.id as string; }).filter(function (id) { return keepDumpIds.indexOf(id) < 0; });
+      var stale = existing.data.map(function (r) { return r.id as string; }).filter(function (id) { return keepDumpIds.indexOf(id) < 0 && !!knownDumps[id]; });
       if (stale.length > 0) {
         await supabaseAdmin.from("dump_photos").delete().in("dump_id", stale);
         await supabaseAdmin.from("dumps").delete().in("id", stale);
       }
     }
 
-    // 4) Rebuild dump_photos for each sent dump.
+    // 4) Rebuild dump_photos for each sent dump, merged with what other devices changed meanwhile.
     for (var dd = 0; dd < dumps.length; dd++) {
       var dumpId = normId(dumps[dd].id);
-      await supabaseAdmin.from("dump_photos").delete().eq("dump_id", dumpId);
-      var links = dumps[dd].photos
-        .map(function (p, idx) { return { dump_id: dumpId, photo_id: idMap[p.id] || normId(p.id), order: idx }; })
+      var cur = await supabaseAdmin.from("dump_photos").select("photo_id, order").eq("dump_id", dumpId);
+      if (cur.error) {
+        captureServerError(cur.error, "workspace.dump_photos_read", { userId: userId });
+        return json(500, { error: "Failed to save dump layout" });
+      }
+      var theirs = (cur.data || []).sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).map(function (r) { return String(r.photo_id); });
+      var mine = dumps[dd].photos
+        .map(function (p) { return idMap[p.id] || normId(p.id); })
         // guard: only link photos we actually persisted
-        .filter(function (l) { return seen[l.photo_id]; });
+        .filter(function (id) { return seen[id]; });
+      var merged = mergeOrder(knownDumps[dumpId], mine, theirs);
+      if (merged.join() === theirs.join()) continue;
+      await supabaseAdmin.from("dump_photos").delete().eq("dump_id", dumpId);
+      var links = merged.map(function (id, idx) { return { dump_id: dumpId, photo_id: id, order: idx }; });
       if (links.length > 0) {
         var lIns = await supabaseAdmin.from("dump_photos").insert(links);
         if (lIns.error) {
@@ -225,7 +245,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       if (!existingP.error && existingP.data) {
         var keepPhotoIds: Record<string, boolean> = {};
         for (var kp = 0; kp < photoRows.length; kp++) keepPhotoIds[photoRows[kp].id] = true;
-        var staleRows = existingP.data.filter(function (r) { return !keepPhotoIds[r.id as string]; });
+        // Only photos this tab knew about: one another device just added is not "removed".
+        var staleRows = existingP.data.filter(function (r) { return !keepPhotoIds[r.id as string] && knownPhotos.has(r.id as string); });
         var staleP = staleRows.map(function (r) { return r.id as string; });
         if (staleP.length > 0) {
           await supabaseAdmin.from("dump_photos").delete().in("photo_id", staleP);
