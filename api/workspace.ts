@@ -180,6 +180,15 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     }
 
     // 2) Upsert dumps.
+    // A dump this tab had seen and the account no longer has was deleted elsewhere: don't bring it back.
+    // (Its photos are still collected above, so they are not treated as removed.)
+    var had = await supabaseAdmin.from("dumps").select("id").eq("user_id", userId);
+    if (had.error) {
+      captureServerError(had.error, "workspace.dumps_read", { userId: userId });
+      return json(500, { error: "Failed to save dumps" });
+    }
+    var hadIds = new Set((had.data || []).map(function (r) { return r.id as string; }));
+    dumps = dumps.filter(function (d) { return hadIds.has(normId(d.id)) || !knownDumps[normId(d.id)]; });
     var dumpRows = dumps.map(function (d) {
       return {
         id: normId(d.id), user_id: userId,

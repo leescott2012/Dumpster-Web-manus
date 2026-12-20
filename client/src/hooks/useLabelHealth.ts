@@ -142,7 +142,9 @@ export function useLabelHealth(opts: {
       return;
     }
     setFix({ kind: "idle" });
-    logBug({ source: "auto-relabel", message: "Label Health auto-fix failed: " + (e instanceof Error ? e.message : "unknown"), silent: true });
+    var why = e instanceof Error ? e.message : "unknown";
+    // 403 = the person hasn't allowed AI. Their choice, not a bug.
+    if (why.indexOf("(403)") < 0) logBug({ source: "auto-relabel", message: "Label Health auto-fix failed: " + why, silent: true });
   }, [onFreeScanUsed]);
 
   var runFix = useCallback(async function(force: boolean) {
