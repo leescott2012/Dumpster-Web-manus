@@ -1,5 +1,6 @@
 /**
  * Changes to what is already in the caller's account, from the iPhone (POST /api/dump-upload).
+ *  removeDump - the person deleted this dump on the iPhone; its photos stay
  *  setDump    - new photo order/title for one dump, refused when the account changed meanwhile
  *  mergePhoto - two copies of one picture: every dump uses the kept copy, the extra row goes.
  *               The image file itself is left in storage, so this can be undone by hand.
@@ -45,6 +46,16 @@ export async function setDump(db: SupabaseClient, userId: string, body: Body): P
   const title = typeof body.title === "string" ? body.title.trim().slice(0, 120) : "";
   if (title) await must(db.from("dumps").update({ title }).eq("id", dump).eq("user_id", userId));
   return ok({ dumpId: dump });
+}
+
+export async function removeDump(db: SupabaseClient, userId: string, body: Body): Promise<Result> {
+  const [dump] = idList([body.dumpId], 1) || [];
+  if (!dump) return fail(400, "Invalid dump", "bad_dump");
+  const own = await must<any[]>(db.from("dumps").select("id").eq("id", dump).eq("user_id", userId));
+  if (!own.length) return ok({ already: true });
+  await must(db.from("dump_photos").delete().eq("dump_id", dump));
+  await must(db.from("dumps").delete().eq("id", dump).eq("user_id", userId));
+  return ok();
 }
 
 export async function mergePhoto(db: SupabaseClient, userId: string, body: Body): Promise<Result> {

@@ -4,6 +4,7 @@
  *   { action: "dump", dumpId, title?, photoIds }               after its photos
  *   { action: "set_dump", dumpId, title?, photoIds, expected }   see ../dumpSync.ts
  *   { action: "merge_photo", removeId, keepId }
+ *   { action: "delete_dump", dumpId }
  * The first two only ever add; see ../dumpUpload.ts.
  */
 import type { VercelRequest, VercelResponse } from "@vercel/node";
@@ -12,7 +13,7 @@ import { enforceRateLimit } from "../rateLimit.js";
 import { supabaseAdmin } from "../supabaseAdmin.js";
 import { captureServerError } from "../sentry.js";
 import { addDump, addPhoto } from "../dumpUpload.js";
-import { mergePhoto, setDump } from "../dumpSync.js";
+import { mergePhoto, removeDump, setDump } from "../dumpSync.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
@@ -23,7 +24,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const body = (req.body || {}) as Record<string, unknown>;
     const run = body.action === "photo" ? addPhoto : body.action === "dump" ? addDump
-      : body.action === "set_dump" ? setDump : body.action === "merge_photo" ? mergePhoto : null;
+      : body.action === "set_dump" ? setDump : body.action === "merge_photo" ? mergePhoto : body.action === "delete_dump" ? removeDump : null;
     if (!run) return res.status(400).json({ error: "Unknown action" });
 
     const result = await run(supabaseAdmin, userId, body);

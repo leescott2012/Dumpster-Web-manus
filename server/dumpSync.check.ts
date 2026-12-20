@@ -1,7 +1,7 @@
 // Run: npx tsx server/dumpSync.check.ts
 import assert from "node:assert";
 import { mergeOrder } from "./mergeOrder.js";
-import { mergePhoto, setDump } from "./dumpSync.js";
+import { mergePhoto, removeDump, setDump } from "./dumpSync.js";
 import { normId } from "./normId.js";
 
 const L = (s: string) => s.split("").filter(Boolean);
@@ -54,6 +54,11 @@ async function main() {
   t.photos.push({ id: B, user_id: "me" });
   await mergePhoto(db, "me", { removeId: A, keepId: B });
   assert.deepEqual(slides(), [C, B], "dump now uses the kept copy"); assert.ok(!t.photos.some((p) => p.id === A));
+  await removeDump(db, "me", { dumpId: E });
+  assert.ok(t.dumps.some((d) => d.id === E), "someone else's dump stays");
+  await removeDump(db, "me", { dumpId: D });
+  assert.ok(!t.dumps.some((d) => d.id === D)); assert.deepEqual(slides(), []); assert.ok(t.photos.some((p) => p.id === C), "photos stay");
+  assert.equal((await removeDump(db, "me", { dumpId: D })).body.already, true, "safe to repeat");
   console.log("dumpSync ok");
 }
 void main();
