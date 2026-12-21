@@ -3,7 +3,7 @@ import { INITIAL_DUMPS, INITIAL_POOL, IS_OWNER, type Dump, type Photo, type Phot
 import { nanoid } from "nanoid";
 import type { SuggestedCluster } from "@/components/AISuggestSheet";
 import { idbGet, idbSet, idbDel, idbFlush } from "@/lib/localStore";
-import { normDumpId } from "@/lib/workspaceSync";
+import { normDumpId, mergeCaps } from "@/lib/workspaceSync";
 
 // ── localStorage persistence ───────────────────────────────────────────────
 
@@ -325,7 +325,7 @@ export function useCarouselState() {
     cloudDumps = cloudDumps.map(function(d) { return { ...d, photos: d.photos.map(withRichMeta) }; });
     var newDumps = cloudDumps.map(function(nd) {
       var ld = extras[nd.id] || extras[nd.id.toLowerCase()];
-      return ld ? { ...nd, captions: ld.captions, vibe: ld.vibe, favorited: ld.favorited, rating: ld.rating, chatHistory: ld.chatHistory } : nd;
+      return ld ? { ...nd, captions: mergeCaps(nd.id, ld.captions, nd.captions), vibe: ld.vibe, favorited: ld.favorited, rating: ld.rating, chatHistory: ld.chatHistory } : { ...nd, captions: mergeCaps(nd.id, undefined, nd.captions) };
     });
     var cloudIds = new Set<string>();
     var ci: number, cj: number;

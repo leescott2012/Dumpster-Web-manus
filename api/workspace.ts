@@ -31,6 +31,7 @@ import { supabaseAdmin } from "../server/supabaseAdmin.js";
 import { captureServerError } from "../server/sentry.js";
 import { normId } from "../server/normId.js";
 import { mergeOrder } from "../server/mergeOrder.js";
+import { cleanCaptions } from "../server/dumpSync.js";
 
 export const config = { runtime: "nodejs", maxDuration: 30, memory: 512 };
 
@@ -56,7 +57,7 @@ function cleanMeta(m: Record<string, unknown> | undefined): Record<string, numbe
   if (typeof out.lng === "number" && (out.lng < -180 || out.lng > 180)) { delete out.lat; delete out.lng; }
   return Object.keys(out).length ? out : null;
 }
-interface InDump { id: string; title?: string; subtitle?: string; photos: InPhoto[] }
+interface InDump { id: string; title?: string; subtitle?: string; captions?: unknown; photos: InPhoto[] }
 /** What the tab last saw in the account. Anything it never saw (added by another device) is kept. */
 interface InBase { photos: string[]; dumps: Record<string, string[]> }
 interface InBody { dumps: InDump[]; pool: InPhoto[]; base?: InBase }
@@ -208,6 +209,11 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       if (dUp.error) {
         captureServerError(dUp.error, "workspace.dumps_upsert", { userId: userId });
         return json(500, { error: "Failed to save dumps" });
+      }
+      // Captions only for tabs that changed them (a tab that didn't send any leaves them alone).
+      for (var ci = 0; ci < dumps.length; ci++) {
+        var caps = cleanCaptions(dumps[ci].captions);
+        if (caps) await supabaseAdmin.from("dumps").update({ captions: caps }).eq("id", normId(dumps[ci].id)).eq("user_id", userId);
       }
     }
 

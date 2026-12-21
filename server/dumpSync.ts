@@ -2,6 +2,7 @@
  * Changes to what is already in the caller's account, from the iPhone (POST /api/dump-upload).
  *  removeDump - the person deleted this dump on the iPhone; its photos stay
  *  setDump    - new photo order/title for one dump, refused when the account changed meanwhile
+ *  setCaptions - the dump's caption list (replaces it; the iPhone sends it only when it changed there)
  *  mergePhoto - two copies of one picture: every dump uses the kept copy, the extra row goes.
  *               The image file itself is left in storage, so this can be undone by hand.
  * `userId` must come from the verified token.
@@ -17,6 +18,13 @@ const ok = (body: Record<string, unknown> = {}): Result => ({ status: 200, body:
 const idList = (v: unknown, max: number): string[] | null =>
   Array.isArray(v) && v.length <= max && v.every((x) => typeof x === "string" && SAFE_ID.test(x))
     ? Array.from(new Set((v as string[]).map(normId))) : null;
+
+/** A dump's captions: trimmed, no repeats, up to 30 of up to 1000 characters. null when it isn't a list. */
+export function cleanCaptions(v: unknown): string[] | null {
+  if (!Array.isArray(v)) return null;
+  const list = v.filter((x): x is string => typeof x === "string").map((x) => x.trim().slice(0, 1000)).filter(Boolean);
+  return Array.from(new Set(list)).slice(0, 30);
+}
 
 async function must<T>(q: PromiseLike<{ data: T | null; error: unknown }>): Promise<T> {
   const { data, error } = await q;
@@ -45,6 +53,16 @@ export async function setDump(db: SupabaseClient, userId: string, body: Body): P
   }
   const title = typeof body.title === "string" ? body.title.trim().slice(0, 120) : "";
   if (title) await must(db.from("dumps").update({ title }).eq("id", dump).eq("user_id", userId));
+  return ok({ dumpId: dump });
+}
+
+export async function setCaptions(db: SupabaseClient, userId: string, body: Body): Promise<Result> {
+  const [dump] = idList([body.dumpId], 1) || [];
+  const captions = cleanCaptions(body.captions);
+  if (!dump || !captions) return fail(400, "Invalid dump", "bad_dump");
+  const own = await must<any[]>(db.from("dumps").select("id").eq("id", dump).eq("user_id", userId));
+  if (!own.length) return fail(404, "That dump isn't in your account.", "no_dump");
+  await must(db.from("dumps").update({ captions }).eq("id", dump).eq("user_id", userId));
   return ok({ dumpId: dump });
 }
 
