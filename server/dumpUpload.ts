@@ -7,6 +7,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { normId } from "./normId.js";
+import { cleanCaptions } from "./dumpSync.js";
 
 const BUCKET = "workspace-uploads";
 // Dots too: the iPhone names its dumps "d-1797540000.123456". Ids are hashed by normId before any use.
@@ -85,7 +86,7 @@ export async function addDump(db: SupabaseClient, userId: string, body: Body): P
   if (owner && owner !== userId) return conflict();
   if (!owner) {
     const saved = await insertOwned(db, "dumps", {
-      id, user_id: userId, title: text(body.title, 120) || "Untitled Dump", subtitle: "", description: "", public: false,
+      id, user_id: userId, title: text(body.title, 120) || "Untitled Dump", subtitle: "", description: "", public: false, captions: cleanCaptions(body.captions) ?? [],
     });
     if (!saved) return conflict();
   }

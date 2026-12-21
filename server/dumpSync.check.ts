@@ -1,7 +1,7 @@
 // Run: npx tsx server/dumpSync.check.ts
 import assert from "node:assert";
 import { mergeOrder } from "./mergeOrder.js";
-import { mergePhoto, removeDump, setDump } from "./dumpSync.js";
+import { mergePhoto, removeDump, setCaptions, setDump } from "./dumpSync.js";
 import { normId } from "./normId.js";
 
 const L = (s: string) => s.split("").filter(Boolean);
@@ -54,6 +54,10 @@ async function main() {
   t.photos.push({ id: B, user_id: "me" });
   await mergePhoto(db, "me", { removeId: A, keepId: B });
   assert.deepEqual(slides(), [C, B], "dump now uses the kept copy"); assert.ok(!t.photos.some((p) => p.id === A));
+  await setCaptions(db, "me", { dumpId: D, captions: [" a ", "a", "b", 5, ""] });
+  assert.deepEqual((t.dumps.find((d) => d.id === D) as any).captions, ["a", "b"], "captions cleaned and saved");
+  assert.equal((await setCaptions(db, "me", { dumpId: E, captions: ["x"] })).status, 404, "not someone else's dump");
+  assert.equal((await setCaptions(db, "me", { dumpId: D, captions: "no" })).status, 400, "must be a list");
   await removeDump(db, "me", { dumpId: E });
   assert.ok(t.dumps.some((d) => d.id === E), "someone else's dump stays");
   await removeDump(db, "me", { dumpId: D });

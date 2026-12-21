@@ -34,7 +34,7 @@ interface PhotoRow {
   id: string; url: string; category: string | null; label: string | null; order: number | null;
   dup_meta: PhotoMeta | null; // despite the name: the full photo metadata (time, GPS, camera…)
 }
-interface DumpRow { id: string; title: string | null; subtitle: string | null; description: string | null; public: boolean | null; }
+interface DumpRow { id: string; title: string | null; subtitle: string | null; description: string | null; public: boolean | null; captions: string[] | null; }
 interface DumpPhotoRow { dump_id: string; photo_id: string; order: number | null; }
 
 function toPhoto(r: PhotoRow): Photo {
@@ -58,6 +58,20 @@ function toPhoto(r: PhotoRow): Photo {
 // this" from "another device added this and I never knew". Null until a load or save succeeds.
 var _base: { userId: string; photos: string[]; dumps: Record<string, string[]> } | null = null;
 var _saving = 0;
+// What the account had for each dump's captions the last time this tab looked or saved. Lets a tab tell
+// "the iPhone changed them" from "I changed them", so neither side wipes the other.
+var _capsSeen: Record<string, string[]> = {};
+function sameCaps(a?: string[], b?: string[]) { return JSON.stringify(a || []) === JSON.stringify(b || []); }
+export function mergeCaps(id: string, mine?: string[], theirs?: string[]): string[] | undefined {
+  var last = _capsSeen[id];
+  var out: string[] | undefined;
+  if (sameCaps(mine, theirs)) out = mine;
+  else if (last !== undefined && sameCaps(mine, last)) out = theirs;      // only the other device changed them
+  else if (last !== undefined && sameCaps(theirs, last)) out = mine;      // only this tab did
+  else out = Array.from(new Set((mine || []).concat(theirs || [])));     // both did (or first meeting): keep both
+  _capsSeen[id] = (theirs || []).slice();
+  return out;
+}
 var _loadedAt = 0;
 
 export function hasPendingWorkspaceSave(): boolean { return !!_pending || _saving > 0; }
@@ -82,7 +96,7 @@ export async function loadWorkspace(
 
     var dumpsRes = await supabase
       .from("dumps")
-      .select("id, title, subtitle, description, public")
+      .select("id, title, subtitle, description, captions, public")
       .eq("user_id", userId);
     if (dumpsRes.error) return null;
     var dumpRows = (dumpsRes.data || []) as DumpRow[];
@@ -125,6 +139,7 @@ export async function loadWorkspace(
         number: idx + 1,
         title: d.title || "Untitled",
         subtitle: d.subtitle || d.description || "",
+        captions: Array.isArray(d.captions) && d.captions.length ? d.captions : undefined,
         photos: photos,
         public: !!d.public,
       };
@@ -168,8 +183,10 @@ function serialize(dumps: Dump[], pool: Photo[]) {
   // body limit fast). They live in IndexedDB only; only HTTPS-URL photos sync.
   return {
     dumps: dumps.map(function (d) {
+      var capsChanged = d.captions !== undefined && !sameCaps(d.captions, _capsSeen[d.id]);
       return {
         id: d.id, title: d.title, subtitle: d.subtitle,
+        captions: capsChanged ? d.captions : undefined,   // only when this tab changed them
         photos: d.photos
           .filter(syncable)
           .map(function (p) { return { id: p.id, url: p.url, category: p.category, alt: p.alt, meta: dupMeta(p) }; }),
@@ -215,6 +232,7 @@ export async function saveWorkspaceNow(
         var savedDumps: Record<string, string[]> = {};
         var savedPhotos = sent.pool.map(function (p) { return p.id; });
         sent.dumps.forEach(function (d) {
+          if (d.captions) _capsSeen[d.id] = d.captions.slice();
           savedDumps[d.id] = d.photos.map(function (p) { return p.id; });
           savedPhotos = savedPhotos.concat(savedDumps[d.id]);
         });
