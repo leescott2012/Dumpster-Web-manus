@@ -21,6 +21,31 @@
     <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content="Dumpstr logo" />
     <meta property="og:url" content="https://dumpstr.chamillioncollective.com/" />
+    <!-- Canonical URL. The same index.html is served for every path and on
+         every host (dumpstr., dumpster., *.vercel.app), so Google saw many
+         identical pages with no chosen main one ("Duplicate without
+         user-selected canonical"). Public pages point at their one address on
+         dumpstr.chamillioncollective.com; every other path (/app, /admin,
+         unknown routes that fall through to the app) is marked noindex.
+         vercel.json sends the same canonical as a Link header for these pages. -->
+    <script>
+      (function () {
+        var base = "https://dumpstr.chamillioncollective.com";
+        var path = location.pathname.replace(/\/+$/, "") || "/";
+        var pub = { "/": 1, "/privacy": 1, "/terms": 1 };
+        var tag;
+        if (pub[path]) {
+          tag = document.createElement("link");
+          tag.rel = "canonical";
+          tag.href = base + path;
+        } else {
+          tag = document.createElement("meta");
+          tag.name = "robots";
+          tag.content = "noindex";
+        }
+        document.head.appendChild(tag);
+      })();
+    </script>
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content="https://dumpstr.chamillioncollective.com/og-logo.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
